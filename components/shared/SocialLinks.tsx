@@ -58,26 +58,36 @@ function inferTheme(brandKey: string): SocialThemeKey {
   return "dcc";
 }
 
-function platformGlyph(platform: string) {
+function platformIcon(platform: string) {
+  const svgProps = {
+    "aria-hidden": true as const,
+    viewBox: "0 0 24 24",
+    className: "h-4 w-4",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.8,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+  };
   switch (platform) {
     case "instagram":
-      return "◎";
+      return <svg {...svgProps}><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="18" cy="6" r="0.8" fill="currentColor" stroke="none" /></svg>;
     case "facebook":
-      return "f";
+      return <svg {...svgProps} fill="currentColor" stroke="none"><path d="M13.4 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5V10H7v3h2.7v8h3.7z" /></svg>;
     case "tiktok":
-      return "♪";
+      return <svg {...svgProps}><path d="M14 4v10.3a4 4 0 1 1-3-3.9" /><path d="M14 4c.5 2.7 2.1 4.2 5 4.4" /></svg>;
     case "x":
-      return "X";
+      return <svg {...svgProps}><path d="M4 4l16 16M20 4L4 20" /></svg>;
     case "youtube":
-      return "▶";
+      return <svg {...svgProps}><rect x="3" y="5" width="18" height="14" rx="4" /><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none" /></svg>;
     case "linkedin":
-      return "in";
+      return <svg {...svgProps}><circle cx="6" cy="7" r="1" fill="currentColor" stroke="none" /><path d="M5 10v9M10 19v-9m0 4a4 4 0 0 1 8 0v5" /></svg>;
     case "threads":
-      return "@";
+      return <svg {...svgProps}><path d="M19 12.5c-.2 4-2.7 6.5-6.7 6.5-4.6 0-7.4-3.3-7.4-8s2.8-8 7.4-8c3.4 0 5.9 1.8 6.6 4.8" /><path d="M18.8 12.3c-2.7-2-8.7-1.2-8.7 2.2 0 2.5 4.2 3.2 5.9 1.4 1.7-1.9 1.5-5.6-.6-7.3" /></svg>;
     case "spotify":
-      return "◌";
+      return <svg {...svgProps}><circle cx="12" cy="12" r="9" /><path d="M7 10c3.8-1 7.4-.6 10.2 1M8 13c3-.7 5.8-.4 8.2.9M9 16c2.2-.4 4.1-.1 5.8.8" /></svg>;
     default:
-      return platform.slice(0, 2).toUpperCase();
+      return <svg {...svgProps}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" /></svg>;
   }
 }
 
@@ -134,7 +144,7 @@ export default function SocialLinks({
                 themeStyles.badge,
               )}
             >
-              {platformGlyph(item.platform)}
+              {platformIcon(item.platform)}
             </span>
             {showLabels ? <span className={cx("leading-none", mode === "feature" && "flex-1")}>{text}</span> : null}
           </Link>
