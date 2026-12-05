@@ -582,7 +582,7 @@ export default function HomeSections({
                 >
                   redrocksonline.com
                 </a>{" "}
-                (freshness verified Nov 11, 2026) — never guessed or unconfirmed tour dates. Pick your show to prefill your vehicle booking.
+                (freshness verified Dec 5, 2026) — never guessed or unconfirmed tour dates. Pick your show to prefill your vehicle booking.
               </p>
             </div>
 
