@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SUBURBAN_ALL_IN_TOTAL_LABEL } from "@/lib/rideCatalog";
+import { buildGuideArticleJsonLd } from "@/lib/seo/articleJsonLd";
 
 export const metadata = {
   alternates: { canonical: "https://www.partyatredrocks.com/guide/parking/best-lots" },
@@ -8,8 +9,15 @@ export const metadata = {
 };
 
 export default function Page() {
+  const articleJsonLd = buildGuideArticleJsonLd({
+    title: "Best Parking Lots at Red Rocks",
+    description: "Which lots fill first, what's closest to entries, and how to park for a faster exit.",
+    path: "/guide/parking/best-lots",
+  });
+
   return (
     <main className="min-h-screen bg-surface text-white px-6 py-20">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <div className="max-w-4xl mx-auto">
         <div className="text-[11px] font-black uppercase tracking-[0.25em] text-muted">
           Parking • Lots
@@ -24,7 +32,7 @@ export default function Page() {
         </p>
 
         <div className="mt-5 text-sm text-muted">
-          Last updated: Feb 11, 2026
+          Last updated: Dec 2026
         </div>
 
         <div className="mt-10 rounded-3xl border border-soft bg-surface-strong p-6">

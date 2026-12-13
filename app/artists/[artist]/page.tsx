@@ -208,7 +208,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { artist } = await params;
   const data = await resolveArtistPageData(artist);
   if (!data.artist || data.gateDecision.action === "not_found_404") {
-    return { title: "Artist | Party At Red Rocks", robots: { index: false, follow: false } };
+    return { title: "Artist", robots: { index: false, follow: false } };
   }
 
   return {

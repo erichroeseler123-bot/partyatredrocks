@@ -9,7 +9,7 @@ import {
 
 
 export const metadata = {
-  title: "Red Rocks Concert Tailgating FAQ & Group Ride Guide | Party at Red Rocks",
+  title: "Red Rocks Concert Tailgating FAQ & Group Ride Guide",
   description: `Answers to common Red Rocks tailgating questions: Upper North Lot setup, BYOB vehicle rules, no-glass policy, and ${SUBURBAN_ALL_IN_TOTAL_LABEL}/${VAN_ALL_IN_TOTAL_LABEL} total private rides (including 4% Booking fee).`,
   alternates: { canonical: "https://www.partyatredrocks.com/guide/events/tailgate-guide" },
 };
@@ -19,7 +19,7 @@ export default function TailgateGuide() {
     { q: "Why skip tailgating hassles and book private transportation instead?", a: `Tailgating is fun but stressful: hunting spots, lot traffic, and steep uphill hikes. Our private transportation eliminates it all—door-to-door pickup in a ${SUBURBAN_ALL_IN_TOTAL_LABEL} Suburban total (${SUBURBAN_ITEMIZED_LABEL}, up to 6) or ${VAN_ALL_IN_TOTAL_LABEL} van total (${VAN_ITEMIZED_LABEL}, up to 10), BYOB-friendly ride, and your vehicle waits for you through the show. ${PARR_COMPLETE_TOTAL_DISCLOSURE} Book private transportation → /book/red-rocks-amphitheatre/private.` },
     { q: "How does private transportation make tailgating easier for groups?", a: "Groups love having one private vehicle for the night—pregame comfortably en route, no splitting into multiple rides. Door-to-door service gets you right up to the venue entrance, and the ride home is already reserved. Book your private ride → /book/red-rocks-amphitheatre/private." },
     { q: "Can I still tailgate and use private transportation?", a: "Yes—your driver picks up your group at your chosen address, takes you to the venue in time to tailgate before gates open, and stages on-site so your return ride is ready right after the encore." },
-    { q: "Is tailgating allowed at Red Rocks in 2026?", a: "Yes, but rules are strict: no tents, no open flames, and no glass. Our private ride takes away parking worries so you can relax and focus on the show. Book private ride → /book/red-rocks-amphitheatre/private." },
+    { q: "Is tailgating allowed at Red Rocks in 2027?", a: "Yes, but rules are strict: no tents, no open flames, and no glass. Our private ride takes away parking worries so you can relax and focus on the show. Book private ride → /book/red-rocks-amphitheatre/private." },
     { q: "Can I bring drinks on the vehicle?", a: "In venue lots: beer/wine ok (no glass). In your private Suburban or van: BYOB-friendly for adult passengers—relax and enjoy the ride responsibly." },
     { q: "What's the best alternative to driving/parking yourself?", a: `Our private transportation service provides door-to-door round-trip service: ${SUBURBAN_ALL_IN_TOTAL_LABEL} total (${SUBURBAN_ITEMIZED_LABEL}) for a private Suburban or ${VAN_ALL_IN_TOTAL_LABEL} total (${VAN_ITEMIZED_LABEL}) for a private 10-passenger van. One driver, one vehicle, and guaranteed return after the concert. ${PARR_COMPLETE_TOTAL_DISCLOSURE}` },
   ];

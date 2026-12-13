@@ -1161,7 +1161,7 @@ test("Section J #16 & #17: historical 2026 facts/orders ($399/$599), 35 protecte
   assert.match(bookingPageSrc, /\/book\/red-rocks-amphitheatre\/private\/van/);
   assert.doesNotMatch(bookingPageSrc, /catalog\/541037/);
 
-  // Test #17: 35 protected URLs, 117 sitemap URLs, canonical Show ID reuse, and Rezdy IDs
+  // Test #17: 35 protected URLs, 102 curated sitemap URLs (117 minus 15 pruned duplicate/off-topic entities), canonical Show ID reuse, and Rezdy IDs
   const protectedPaths = Object.keys(MANUAL_REVIEW_PROTECTED_URLS);
   assert.equal(protectedPaths.length, 35);
   for (const urlPath of protectedPaths) {
@@ -1172,7 +1172,7 @@ test("Section J #16 & #17: historical 2026 facts/orders ($399/$599), 35 protecte
   const sitemapRes = await getSitemapXml();
   const sitemapXml = await sitemapRes.text();
   const locCount = (sitemapXml.match(/<loc>/g) || []).length;
-  assert.equal(locCount, 117, "Sitemap URL count must remain 117");
+  assert.equal(locCount, 102, "Sitemap URL count must remain 102 after pruning 15 duplicate/off-topic entity slugs");
 
   const retired410 = middleware(new NextRequest("https://www.partyatredrocks.com/book/1stbank-center"));
   assert.equal(retired410.status, 410);

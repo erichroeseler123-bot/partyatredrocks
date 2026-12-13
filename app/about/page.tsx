@@ -10,7 +10,7 @@ import {
 } from "@/lib/rideCatalog";
 
 export const metadata = {
-  title: "About Party at Red Rocks | Private Colorado Concert Transportation",
+  title: { absolute: "About Party at Red Rocks | Private Colorado Concert Transportation" },
   description:
     "Independent Colorado concert transportation provider with 24/7 scheduled service subject to live vehicle and schedule availability. The same Colorado transportation operation runs Party at Red Rocks during the summer concert season and GoSno during the winter ski season.",
   alternates: {

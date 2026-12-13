@@ -2,7 +2,7 @@ import { permanentRedirect } from "next/navigation";
 import { appendSearchParams, type HandoffSearchParams } from "@/lib/parrHandoff";
 
 export const metadata = {
-  title: "Find Your Ride | Party at Red Rocks",
+  title: "Find Your Ride",
   description: "Redirecting to private Red Rocks vehicle options.",
   robots: {
     index: false,

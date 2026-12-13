@@ -6,6 +6,7 @@ import { GuideVisualHero } from "@/components/guide/GuideVisualHero";
 import { guideVisuals } from "@/lib/guideVisuals";
 import { curatedImages } from "@/lib/curatedImages";
 import { pageVisuals } from "@/lib/pageVisuals";
+import { buildGuideArticleJsonLd } from "@/lib/seo/articleJsonLd";
 
 const PRIVATE_HREF = "/book/red-rocks-amphitheatre/private";
 const LOGISTICS_VISUALS = [
@@ -51,8 +52,16 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
+  const articleJsonLd = buildGuideArticleJsonLd({
+    title: pageVisuals.logistics.title,
+    description: pageVisuals.logistics.description,
+    path: "/guide/show-night-strategy",
+    image: curatedImages.logisticsHero,
+  });
+
   return (
     <main className="min-h-screen bg-surface px-6 py-20 text-white">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <div className="mx-auto max-w-5xl">
         <GuideVisualHero
           eyebrow={guideVisuals.pickup.eyebrow}

@@ -42,9 +42,28 @@ export const revalidate = 1800;
 
 const RETIRED_COMPARISON_PREFIXES = ["private-vs-", "shuttle-vs", "how-to-get-to-red-rocks", "red-rocks-shuttle"];
 
+// Exclude entity slugs that cannibalize canonical guides or cover off-topic nature/geology trivia
+const EXCLUDED_ENTITY_SLUGS = new Set([
+  "concert-weather",
+  "bag-policy",
+  "post-concert-transportation",
+  "denver-to-red-rocks-transportation",
+  "best-campgrounds-near-red-rocks",
+  "why-red-rocks-are-red",
+  "fountain-formation",
+  "dinosaur-history",
+  "birds",
+  "plants",
+  "hawks",
+  "mule-deer",
+  "rattlesnakes",
+  "sandstone",
+  "iron-oxide",
+]);
+
 export async function GET() {
   const base = "https://www.partyatredrocks.com";
-  const lastmod = "2026-11-18";
+  const lastmod = "2026-12-13";
 
   const corePaths: Array<{ path: string; changefreq: string; priority: number }> = [
     { path: "/", changefreq: "daily", priority: 1.0 },
@@ -103,7 +122,9 @@ export async function GET() {
   }
 
   for (const entity of RED_ROCKS_ENTITIES) {
-    const skip = RETIRED_COMPARISON_PREFIXES.some((prefix) => entity.slug.startsWith(prefix));
+    const skip =
+      RETIRED_COMPARISON_PREFIXES.some((prefix) => entity.slug.startsWith(prefix)) ||
+      EXCLUDED_ENTITY_SLUGS.has(entity.slug);
     if (skip) continue;
     pushPath(`/red-rocks/${entity.slug}`, "monthly", 0.7);
   }

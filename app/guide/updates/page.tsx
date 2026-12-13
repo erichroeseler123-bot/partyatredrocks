@@ -13,7 +13,7 @@ import {
 const SITE = "https://www.partyatredrocks.com";
 
 export const metadata: Metadata = {
-  title: "Red Rocks Venue Logistics & Rider Alerts | Party at Red Rocks",
+  title: "Red Rocks Venue Logistics & Rider Alerts",
   description:
     "Show-day bag rules, Upper North Lot arrival guidance, and Red Rocks rider advisories from Party at Red Rocks.",
   alternates: { canonical: `${SITE}/guide/updates` },

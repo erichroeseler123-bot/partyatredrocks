@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Mishawaka Private SUV Transportation — $499 | Party at Red Rocks",
+  title: "Mishawaka Private SUV Transportation — $499",
   description: "Book a private SUV to Mishawaka Amphitheatre for up to 6 travelers. $499 per vehicle. Enter your concert, pickup and return details online.",
   alternates: { canonical: "https://www.partyatredrocks.com/venues/mishawaka-amphitheatre" },
 };

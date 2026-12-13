@@ -276,7 +276,7 @@ function safeDate(raw?: string): Date | null {
 }
 
 function venueTitle(slug: string, v: VenueRec) {
-  return `${displayName(slug, v)} | Venue Guide + Ride Options | Party at Red Rocks`;
+  return `${displayName(slug, v)} | Venue Guide + Ride Options`;
 }
 
 function venueDescription(slug: string, v: VenueRec) {
@@ -568,7 +568,7 @@ export async function generateMetadata({
 
   if (!identity && !getVenue(slug)) {
     return {
-      title: "Venue | Party at Red Rocks",
+      title: "Venue",
       description:
         "Denver, Boulder, and Colorado concert transportation and venue guides.",
       robots: { index: false, follow: false },
@@ -578,7 +578,7 @@ export async function generateMetadata({
   if (slug === "1stbank-center") {
     const closureUrl = `${SITE}/venues/1stbank-center`;
     return {
-      title: "1stBank Center (Broomfield, CO) — Permanently Closed Venue Reference | Party at Red Rocks",
+      title: "1stBank Center (Broomfield, CO) — Permanently Closed Venue Reference",
       description:
         "1stBank Center in Broomfield, Colorado permanently closed in November 2023 and was demolished in 2024. See where Front Range tours relocated across Red Rocks, Denver, and Boulder.",
       alternates: { canonical: closureUrl },
@@ -624,7 +624,7 @@ export async function generateMetadata({
     keywords: venueKeywords(slug, withIdentityName),
     alternates: { canonical: url },
     openGraph: {
-      title,
+      title: `${title} | Party at Red Rocks`,
       description,
       url,
       siteName: "Party at Red Rocks",
@@ -640,7 +640,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: `${title} | Party at Red Rocks`,
       description,
       images: [venueImageUrl],
     },

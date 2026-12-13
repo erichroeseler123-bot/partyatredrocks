@@ -5,6 +5,7 @@ import { GuideVisualHero } from "@/components/guide/GuideVisualHero";
 import { getFaqRowsWithGlobal } from "@/lib/faqs/getFaqs";
 import { buildFaqPageJsonLd } from "@/lib/faqs/schema";
 import { guideVisuals } from "@/lib/guideVisuals";
+import { buildGuideArticleJsonLd } from "@/lib/seo/articleJsonLd";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_ORIGIN || "https://www.partyatredrocks.com";
 
@@ -64,9 +65,18 @@ export default async function DenverConcertTransportationGuidePage() {
     ],
   };
 
+  const articleJsonLd = buildGuideArticleJsonLd({
+    title: "Denver Concert Transportation Guide | Red Rocks & Front Range Venues",
+    description:
+      "Plan concert transportation across Denver and Red Rocks: compare Private Suburban and Private Van service, review venue guides, and book.",
+    path: "/guide/denver-concert-transportation",
+    image: guideVisuals.transportation.imageSrc,
+  });
+
   return (
     <main className="min-h-screen bg-surface px-6 py-20 text-white">
       <section className="mx-auto max-w-5xl">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
 

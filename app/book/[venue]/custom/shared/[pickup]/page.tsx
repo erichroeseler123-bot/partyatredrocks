@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (venue !== "red-rocks-amphitheatre") return {};
 
   return {
-    title: "Private Red Rocks Transportation | Party at Red Rocks",
+    title: "Private Red Rocks Transportation",
     description: "Party at Red Rocks public booking is private-vehicle-only. Book a Private Suburban or upgrade to a private van.",
     alternates: { canonical: `https://www.partyatredrocks.com/book/${venue}/private/suv` },
     robots: { index: false, follow: false },

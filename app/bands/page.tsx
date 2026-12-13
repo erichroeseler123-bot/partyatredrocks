@@ -6,7 +6,7 @@ export const revalidate = 86400;
 
 export const metadata = {
   alternates: { canonical: "https://www.partyatredrocks.com/bands" },
-  title: "Bands & Artists | Party At Red Rocks",
+  title: "Bands & Artists",
   description: "Browse artists across venue schedules and jump straight into show dates and ride booking.",
   robots: {
     index: false,

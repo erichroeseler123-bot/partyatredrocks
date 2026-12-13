@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import ShuttleCTA from "@/components/cta/ShuttleCTA";
 import { GuideVisualHero } from "@/components/guide/GuideVisualHero";
 import { buildPageIntentMetadata } from "@/lib/pageIntentMetadata";
+import { buildGuideArticleJsonLd } from "@/lib/seo/articleJsonLd";
 
 const SITE = "https://www.partyatredrocks.com";
 const PRIVATE_BOOKING_PATH = "/book/red-rocks-amphitheatre/private";
@@ -10,7 +11,7 @@ const PICKUP_HERO_IMAGE = "/hero/arrival.jpg";
 
 export const metadata: Metadata = {
   ...buildPageIntentMetadata("/guide/local/denver-pickups"),
-  title: "Denver Pickup Planning for Private Red Rocks Rides | Party at Red Rocks",
+  title: "Denver Pickup Planning for Private Red Rocks Rides",
   description:
     "Plan your Denver pickup for private Red Rocks transportation. Party at Red Rocks currently offers private service only, with pickup details confirmed for your group before show night.",
   alternates: {
@@ -39,8 +40,17 @@ export const metadata: Metadata = {
 };
 
 export default function DenverPickups() {
+  const articleJsonLd = buildGuideArticleJsonLd({
+    title: "Denver Pickup Planning for Private Red Rocks Rides",
+    description:
+      "Plan your Denver pickup for private Red Rocks transportation with direct group pickup and return coordination before show night.",
+    path: "/guide/local/denver-pickups",
+    image: PICKUP_HERO_IMAGE,
+  });
+
   return (
     <main className="min-h-screen bg-[#050816] px-4 pb-14 pt-24 text-white sm:px-6 lg:px-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <section className="mx-auto flex max-w-[1120px] flex-col gap-8">
         <GuideVisualHero
           eyebrow="Denver Pickup Planning"
