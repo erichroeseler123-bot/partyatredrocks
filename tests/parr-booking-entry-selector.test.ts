@@ -22,11 +22,12 @@ test("1. Date -> Show and Artist -> Date resolve to the exact same canonical sho
   if (byDate.kind !== "single_future_show") throw new Error("Expected single_future_show");
 
   const byHeadliner = searchRedRocksShows("Porter Robinson", catalog, 5);
-  assert.ok(byHeadliner.length >= 1);
-  assert.deepEqual(byHeadliner[0], byDate.show);
-  assert.equal(byHeadliner[0].id, "rr-2027-03-25-porter-robinson-b2b-ninajirachi");
-  assert.equal(byHeadliner[0].dateKey, "2027-03-25");
-  assert.equal(byHeadliner[0].showHref, "/shows/rr-2027-03-25-porter-robinson-b2b-ninajirachi");
+  assert.ok(byHeadliner.length >= 2);
+  const nightTwo = byHeadliner.find((show) => show.dateKey === "2027-03-25");
+  assert.deepEqual(nightTwo, byDate.show);
+  assert.equal(nightTwo?.id, "rr-2027-03-25-porter-robinson-b2b-ninajirachi");
+  assert.equal(nightTwo?.dateKey, "2027-03-25");
+  assert.equal(nightTwo?.showHref, "/shows/rr-2027-03-25-porter-robinson-b2b-ninajirachi");
 
   // Support artist search also resolves to the same canonical show record
   const bySupport = searchRedRocksShows("Frost Children", catalog, 5);

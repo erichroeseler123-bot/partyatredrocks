@@ -1,8 +1,34 @@
 {
-  "generatedAt": "2026-11-11T00:00:00.000Z",
-  "verifiedAt": "2026-11-11",
+  "generatedAt": "2026-12-13T00:00:00.000Z",
+  "verifiedAt": "2026-12-13",
   "year": 2027,
   "events": [
+    {
+      "id": "rr-2027-03-24-porter-robinson-b2b-ninajirachi",
+      "source": "snapshot",
+      "sourceId": "1674914",
+      "name": "Porter Robinson B2B Ninajirachi",
+      "startAt": "2027-03-24T18:00:00",
+      "startLocal": "2027-03-24T18:00:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-porter-robinson-b2b-ninajirachi"
+      ],
+      "artists": [
+        "artist-porter-robinson-b2b-ninajirachi",
+        "artist-dylan-brady"
+      ],
+      "artistNames": [
+        "Porter Robinson B2B Ninajirachi",
+        "Dylan Brady"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1674914/porter-robinson-b2b-ninajirachi-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/porter-robinson-b2b-ninajirachi-1674914/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-03-24",
+      "slug": "2027-03-24-porter-robinson-b2b-ninajirachi"
+    },
     {
       "id": "rr-2027-03-25-porter-robinson-b2b-ninajirachi",
       "source": "snapshot",
@@ -27,7 +53,7 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1644262/porter-robinson-b2b-ninajirachi-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/porter-robinson-b2b-ninajirachi-1644262/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-03-25",
       "slug": "2027-03-25-porter-robinson-b2b-ninajirachi"
     },
@@ -51,7 +77,7 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1695051/kai-wachi-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/kai-wachi-1695051/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-03-26",
       "slug": "2027-03-26-kai-wachi"
     },
@@ -77,7 +103,7 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1593462/sidepiece-x-ship-wrek-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/sidepiece-x-ship-wrek-1593462/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-03-27",
       "slug": "2027-03-27-sidepiece-x-ship-wrek"
     },
@@ -109,7 +135,7 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1673859/nora-en-pure-presents-purified-red-rocks-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/nora-en-pure-presents-purified-red-rocks-1673859/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-04-02",
       "slug": "2027-04-02-nora-en-pure-presents-purified-red-rocks"
     },
@@ -139,7 +165,7 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1644724/elderbrook-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/elderbrook-1644724/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-04-03",
       "slug": "2027-04-03-elderbrook"
     },
@@ -163,7 +189,7 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1657003/hol-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/hol-1657003/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-04-04",
       "slug": "2027-04-04-hol"
     },
@@ -195,7 +221,7 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1633743/svdden-death-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/svdden-death-1633743/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-04-09",
       "slug": "2027-04-09-svdden-death"
     },
@@ -231,9 +257,39 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1692327/prof-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/prof-1692327/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-04-10",
       "slug": "2027-04-10-prof"
+    },
+    {
+      "id": "rr-2027-04-14-barry-can-t-swim",
+      "source": "snapshot",
+      "sourceId": "1700595",
+      "name": "Barry Can't Swim",
+      "startAt": "2027-04-14T18:30:00",
+      "startLocal": "2027-04-14T18:30:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-barry-can-t-swim"
+      ],
+      "artists": [
+        "artist-barry-can-t-swim",
+        "artist-silva-bumpa",
+        "artist-the-avalanches-dj-set",
+        "artist-haai"
+      ],
+      "artistNames": [
+        "Barry Can't Swim",
+        "Silva Bumpa",
+        "The Avalanches (DJ Set)",
+        "HAAi"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1700595/barry-can-t-swim-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/barry-can-t-swim-1700595/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-04-14",
+      "slug": "2027-04-14-barry-can-t-swim"
     },
     {
       "id": "rr-2027-04-16-bilmuri",
@@ -261,7 +317,7 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1688792/bilmuri-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/bilmuri-1688792/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-04-16",
       "slug": "2027-04-16-bilmuri"
     },
@@ -285,7 +341,7 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1681852/sublime-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/sublime-1681852/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-04-17",
       "slug": "2027-04-17-sublime"
     },
@@ -309,9 +365,33 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1681854/sublime-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/sublime-1681854/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-04-18",
       "slug": "2027-04-18-sublime"
+    },
+    {
+      "id": "rr-2027-04-20-sublime",
+      "source": "snapshot",
+      "sourceId": "1695286",
+      "name": "Sublime",
+      "startAt": "2027-04-20T18:00:00",
+      "startLocal": "2027-04-20T18:00:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-sublime"
+      ],
+      "artists": [
+        "artist-sublime"
+      ],
+      "artistNames": [
+        "Sublime"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1695286/sublime-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/sublime-1695286/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-04-20",
+      "slug": "2027-04-20-sublime"
     },
     {
       "id": "rr-2027-04-21-meshuggah-the-forty-year-anomaly",
@@ -337,7 +417,7 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1670899/meshuggah-the-forty-year-anomaly-w-testament-blood-incantation-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/meshuggah-the-forty-year-anomaly-w-testament-blood-incantation-1670899/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-04-21",
       "slug": "2027-04-21-meshuggah-the-forty-year-anomaly"
     },
@@ -361,7 +441,7 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1644160/bunt-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/bunt-1644160/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-04-23",
       "slug": "2027-04-23-bunt"
     },
@@ -387,9 +467,33 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1636194/carly-rae-jepsen-day-and-night-tour-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/carly-rae-jepsen-day-and-night-tour-1636194/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-04-25",
       "slug": "2027-04-25-carly-rae-jepsen-day-and-night-tour"
+    },
+    {
+      "id": "rr-2027-04-29-sam-fender-north-america-tour-27",
+      "source": "snapshot",
+      "sourceId": "1695294",
+      "name": "Sam Fender: North America Tour '27",
+      "startAt": "2027-04-29T20:00:00",
+      "startLocal": "2027-04-29T20:00:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-sam-fender-north-america-tour-27"
+      ],
+      "artists": [
+        "artist-sam-fender-north-america-tour-27"
+      ],
+      "artistNames": [
+        "Sam Fender: North America Tour '27"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1695294/sam-fender-north-america-tour-27-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/sam-fender-north-america-tour-27-1695294/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-04-29",
+      "slug": "2027-04-29-sam-fender-north-america-tour-27"
     },
     {
       "id": "rr-2027-04-30-two-friends-big-bootie-world",
@@ -411,7 +515,7 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1651536/two-friends-big-bootie-world-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/two-friends-big-bootie-world-1651536/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-04-30",
       "slug": "2027-04-30-two-friends-big-bootie-world"
     },
@@ -435,9 +539,33 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1640232/cloonee-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/cloonee-1640232/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-05-01",
       "slug": "2027-05-01-cloonee"
+    },
+    {
+      "id": "rr-2027-05-05-jack-white",
+      "source": "snapshot",
+      "sourceId": "1732841",
+      "name": "Jack White",
+      "startAt": "2027-05-05T19:30:00",
+      "startLocal": "2027-05-05T19:30:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-jack-white"
+      ],
+      "artists": [
+        "artist-jack-white"
+      ],
+      "artistNames": [
+        "Jack White"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1732841/jack-white-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/jack-white-1732841/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-05-05",
+      "slug": "2027-05-05-jack-white"
     },
     {
       "id": "rr-2027-05-07-tove-lo",
@@ -463,7 +591,7 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1680093/tove-lo-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/tove-lo-1680093/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-05-07",
       "slug": "2027-05-07-tove-lo"
     },
@@ -487,7 +615,7 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1631705/josiah-queen-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/josiah-queen-1631705/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-05-10",
       "slug": "2027-05-10-josiah-queen"
     },
@@ -513,7 +641,7 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1656993/two-door-cinema-club-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/two-door-cinema-club-1656993/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-05-11",
       "slug": "2027-05-11-two-door-cinema-club"
     },
@@ -541,7 +669,7 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1670037/queens-of-the-stone-age-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/queens-of-the-stone-age-1670037/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-05-12",
       "slug": "2027-05-12-queens-of-the-stone-age"
     },
@@ -569,7 +697,7 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1656983/turnpike-troubadours-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/turnpike-troubadours-1656983/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-05-13",
       "slug": "2027-05-13-turnpike-troubadours"
     },
@@ -597,9 +725,33 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1656987/turnpike-troubadours-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/turnpike-troubadours-1656987/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-05-14",
       "slug": "2027-05-14-turnpike-troubadours"
+    },
+    {
+      "id": "rr-2027-05-15-jason-isbell-and-the-400-unit-and-drive-by-truckers",
+      "source": "snapshot",
+      "sourceId": "1695032",
+      "name": "Jason Isbell and the 400 Unit & Drive-By Truckers",
+      "startAt": "2027-05-15T19:00:00",
+      "startLocal": "2027-05-15T19:00:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-jason-isbell-and-the-400-unit-and-drive-by-truckers"
+      ],
+      "artists": [
+        "artist-jason-isbell-and-the-400-unit-and-drive-by-truckers"
+      ],
+      "artistNames": [
+        "Jason Isbell and the 400 Unit & Drive-By Truckers"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1695032/jason-isbell-and-the-400-unit-drive-by-truckers-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/jason-isbell-and-the-400-unit-drive-by-truckers-1695032/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-05-15",
+      "slug": "2027-05-15-jason-isbell-and-the-400-unit-and-drive-by-truckers"
     },
     {
       "id": "rr-2027-05-16-remi-wolf",
@@ -623,9 +775,35 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1645236/remi-wolf-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/remi-wolf-1645236/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-05-16",
       "slug": "2027-05-16-remi-wolf"
+    },
+    {
+      "id": "rr-2027-05-17-remi-wolf",
+      "source": "snapshot",
+      "sourceId": "1718700",
+      "name": "Remi Wolf",
+      "startAt": "2027-05-17T19:00:00",
+      "startLocal": "2027-05-17T19:00:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-remi-wolf"
+      ],
+      "artists": [
+        "artist-remi-wolf",
+        "artist-with-special-guest-annabelle-dinda"
+      ],
+      "artistNames": [
+        "Remi Wolf",
+        "with special guest Annabelle Dinda"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1718700/remi-wolf-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/remi-wolf-1718700/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-05-17",
+      "slug": "2027-05-17-remi-wolf"
     },
     {
       "id": "rr-2027-05-22-matchbox-twenty-30",
@@ -649,7 +827,7 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1651534/matchbox-twenty-30-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/matchbox-twenty-30-1651534/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-05-22",
       "slug": "2027-05-22-matchbox-twenty-30"
     },
@@ -675,9 +853,85 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1656984/matchbox-twenty-30-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/matchbox-twenty-30-1656984/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-05-23",
       "slug": "2027-05-23-matchbox-twenty-30"
+    },
+    {
+      "id": "rr-2027-05-24-chris-tomlin-worship-under-the-stars",
+      "source": "snapshot",
+      "sourceId": "1705149",
+      "name": "Chris Tomlin: Worship Under the Stars",
+      "startAt": "2027-05-24T19:30:00",
+      "startLocal": "2027-05-24T19:30:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-chris-tomlin-worship-under-the-stars"
+      ],
+      "artists": [
+        "artist-chris-tomlin-worship-under-the-stars"
+      ],
+      "artistNames": [
+        "Chris Tomlin: Worship Under the Stars"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1705149/chris-tomlin-worship-under-the-stars-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/chris-tomlin-worship-under-the-stars-1705149/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-05-24",
+      "slug": "2027-05-24-chris-tomlin-worship-under-the-stars"
+    },
+    {
+      "id": "rr-2027-05-25-crowded-house-the-far-beyond-tour-2027",
+      "source": "snapshot",
+      "sourceId": "1732835",
+      "name": "CROWDED HOUSE - The Far Beyond Tour 2027",
+      "startAt": "2027-05-25T19:30:00",
+      "startLocal": "2027-05-25T19:30:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-crowded-house-the-far-beyond-tour-2027"
+      ],
+      "artists": [
+        "artist-crowded-house-the-far-beyond-tour-2027"
+      ],
+      "artistNames": [
+        "CROWDED HOUSE - The Far Beyond Tour 2027"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1732835/crowded-house-y-the-far-beyond-tour-2027-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/crowded-house-1732835/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-05-25",
+      "slug": "2027-05-25-crowded-house-the-far-beyond-tour-2027"
+    },
+    {
+      "id": "rr-2027-05-26-megadeth-vaccination-of-the-nations-tour",
+      "source": "snapshot",
+      "sourceId": "1698155",
+      "name": "Megadeth: Vaccination of the Nations Tour",
+      "startAt": "2027-05-26T19:00:00",
+      "startLocal": "2027-05-26T19:00:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-megadeth-vaccination-of-the-nations-tour"
+      ],
+      "artists": [
+        "artist-megadeth-vaccination-of-the-nations-tour",
+        "artist-anthrax",
+        "artist-kerry-king"
+      ],
+      "artistNames": [
+        "Megadeth: Vaccination of the Nations Tour",
+        "Anthrax",
+        "Kerry King"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1698155/megadeth-vaccination-of-the-nations-tour-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/megadeth-vaccination-of-the-nations-tour-1698155/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-05-26",
+      "slug": "2027-05-26-megadeth-vaccination-of-the-nations-tour"
     },
     {
       "id": "rr-2027-05-27-a-perfect-circle-with-special-guest-the-cult",
@@ -703,9 +957,63 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1622799/a-perfect-circle-with-special-guest-the-cult-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/a-perfect-circle-1622799/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-05-27",
       "slug": "2027-05-27-a-perfect-circle-with-special-guest-the-cult"
+    },
+    {
+      "id": "rr-2027-06-01-nelly-and-ashanti",
+      "source": "snapshot",
+      "sourceId": "1698248",
+      "name": "Nelly & Ashanti",
+      "startAt": "2027-06-01T18:30:00",
+      "startLocal": "2027-06-01T18:30:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-nelly-and-ashanti"
+      ],
+      "artists": [
+        "artist-nelly-and-ashanti",
+        "artist-jadakiss",
+        "artist-lloyd"
+      ],
+      "artistNames": [
+        "Nelly & Ashanti",
+        "Jadakiss",
+        "Lloyd"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1698248/nelly-ashanti-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/nelly-ashanti-1698248/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-06-01",
+      "slug": "2027-06-01-nelly-and-ashanti"
+    },
+    {
+      "id": "rr-2027-06-03-hermanos-guti-rrez",
+      "source": "snapshot",
+      "sourceId": "1718688",
+      "name": "Hermanos Gutiérrez",
+      "startAt": "2027-06-03T18:00:00",
+      "startLocal": "2027-06-03T18:00:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-hermanos-guti-rrez"
+      ],
+      "artists": [
+        "artist-hermanos-guti-rrez",
+        "artist-with-the-colorado-symphony"
+      ],
+      "artistNames": [
+        "Hermanos Gutiérrez",
+        "with The Colorado Symphony"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1718688/hermanos-gutierrez-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/hermanos-gutierrez-1718688/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-06-03",
+      "slug": "2027-06-03-hermanos-guti-rrez"
     },
     {
       "id": "rr-2027-06-07-stick-figure",
@@ -733,9 +1041,33 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1651189/stick-figure-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/stick-figure-1651189/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-06-07",
       "slug": "2027-06-07-stick-figure"
+    },
+    {
+      "id": "rr-2027-06-08-jackson-browne",
+      "source": "snapshot",
+      "sourceId": "1712974",
+      "name": "Jackson Browne",
+      "startAt": "2027-06-08T19:30:00",
+      "startLocal": "2027-06-08T19:30:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-jackson-browne"
+      ],
+      "artists": [
+        "artist-jackson-browne"
+      ],
+      "artistNames": [
+        "Jackson Browne"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1712974/jackson-browne-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/jackson-browne-1712974/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-06-08",
+      "slug": "2027-06-08-jackson-browne"
     },
     {
       "id": "rr-2027-06-10-brit-floyd",
@@ -757,7 +1089,7 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1644900/brit-floyd-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/brit-floyd-1644900/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-06-10",
       "slug": "2027-06-10-brit-floyd"
     },
@@ -781,9 +1113,145 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1651532/brit-floyd-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/brit-floyd-1651532/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-06-11",
       "slug": "2027-06-11-brit-floyd"
+    },
+    {
+      "id": "rr-2027-06-12-big-head-todd-and-the-monsters",
+      "source": "snapshot",
+      "sourceId": "1730159",
+      "name": "Big Head Todd and the Monsters",
+      "startAt": "2027-06-12T18:00:00",
+      "startLocal": "2027-06-12T18:00:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-big-head-todd-and-the-monsters"
+      ],
+      "artists": [
+        "artist-big-head-todd-and-the-monsters",
+        "artist-george-thorogood-and-the-destroyers",
+        "artist-roger-clyne-and-the-peacemakers"
+      ],
+      "artistNames": [
+        "Big Head Todd and the Monsters",
+        "George Thorogood & The Destroyers",
+        "Roger Clyne & The Peacemakers"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1730159/big-head-todd-and-the-monsters-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/big-head-todd-and-the-monsters-1730159/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-06-12",
+      "slug": "2027-06-12-big-head-todd-and-the-monsters"
+    },
+    {
+      "id": "rr-2027-06-13-heilung",
+      "source": "snapshot",
+      "sourceId": "1722566",
+      "name": "Heilung",
+      "startAt": "2027-06-13T19:00:00",
+      "startLocal": "2027-06-13T19:00:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-heilung"
+      ],
+      "artists": [
+        "artist-heilung"
+      ],
+      "artistNames": [
+        "Heilung"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1722566/heilung-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/heilung-1722566/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-06-13",
+      "slug": "2027-06-13-heilung"
+    },
+    {
+      "id": "rr-2027-06-18-wiz-khalifa",
+      "source": "snapshot",
+      "sourceId": "1725128",
+      "name": "Wiz Khalifa",
+      "startAt": "2027-06-18T18:00:00",
+      "startLocal": "2027-06-18T18:00:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-wiz-khalifa"
+      ],
+      "artists": [
+        "artist-wiz-khalifa",
+        "artist-fetty-wap",
+        "artist-ohgeesy",
+        "artist-chevy-woods",
+        "artist-dj-bonics"
+      ],
+      "artistNames": [
+        "Wiz Khalifa",
+        "Fetty Wap",
+        "OhGeesy",
+        "Chevy Woods",
+        "DJ Bonics"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1725128/wiz-khalifa-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/wiz-khalifa-1725128/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-06-18",
+      "slug": "2027-06-18-wiz-khalifa"
+    },
+    {
+      "id": "rr-2027-06-19-o-a-r-s-colorado-road-trip-2027",
+      "source": "snapshot",
+      "sourceId": "1732813",
+      "name": "O.A.R.'s Colorado Road Trip 2027",
+      "startAt": "2027-06-19T18:30:00",
+      "startLocal": "2027-06-19T18:30:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-o-a-r-s-colorado-road-trip-2027"
+      ],
+      "artists": [
+        "artist-o-a-r-s-colorado-road-trip-2027",
+        "artist-congress-the-band",
+        "artist-naomi-carman"
+      ],
+      "artistNames": [
+        "O.A.R.'s Colorado Road Trip 2027",
+        "Congress The Band",
+        "Naomi Carman"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1732813/o-a-r-ys-colorado-road-trip-2027-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/o-a-r-ys-colorado-road-trip-2027-1732813/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-06-19",
+      "slug": "2027-06-19-o-a-r-s-colorado-road-trip-2027"
+    },
+    {
+      "id": "rr-2027-06-20-stephen-wilson-jr-impression-of-a-human-tour",
+      "source": "snapshot",
+      "sourceId": "1699382",
+      "name": "Stephen Wilson Jr. - Impression of a Human Tour",
+      "startAt": "2027-06-20T19:30:00",
+      "startLocal": "2027-06-20T19:30:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-stephen-wilson-jr-impression-of-a-human-tour"
+      ],
+      "artists": [
+        "artist-stephen-wilson-jr-impression-of-a-human-tour"
+      ],
+      "artistNames": [
+        "Stephen Wilson Jr. - Impression of a Human Tour"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1699382/stephen-wilson-jr-y-impression-of-a-human-tour-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/stephen-wilson-jr-y-impression-of-a-human-tour-1699382/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-06-20",
+      "slug": "2027-06-20-stephen-wilson-jr-impression-of-a-human-tour"
     },
     {
       "id": "rr-2027-06-21-papa-roach-rise-of-the-roach-tour",
@@ -809,9 +1277,35 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1660146/papa-roach-rise-of-the-roach-tour-w-ice-nine-kills-ninth-key-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/papa-roach-rise-of-the-roach-tour-w-ice-nine-kills-ninth-key-1660146/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-06-21",
       "slug": "2027-06-21-papa-roach-rise-of-the-roach-tour"
+    },
+    {
+      "id": "rr-2027-06-24-third-eye-blind-and-311",
+      "source": "snapshot",
+      "sourceId": "1731000",
+      "name": "Third Eye Blind & 311",
+      "startAt": "2027-06-24T18:15:00",
+      "startLocal": "2027-06-24T18:15:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-third-eye-blind-and-311"
+      ],
+      "artists": [
+        "artist-third-eye-blind-and-311",
+        "artist-saves-the-day"
+      ],
+      "artistNames": [
+        "Third Eye Blind & 311",
+        "Saves The Day"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1731000/third-eye-blind-311-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/third-eye-blind-311-1731000/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-06-24",
+      "slug": "2027-06-24-third-eye-blind-and-311"
     },
     {
       "id": "rr-2027-07-06-lizzy-mcalpine",
@@ -837,7 +1331,7 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1621554/lizzy-mcalpine-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/lizzy-mcalpine-1621554/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-07-06",
       "slug": "2027-07-06-lizzy-mcalpine"
     },
@@ -863,9 +1357,117 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1669435/death-cab-for-cutie-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/death-cab-for-cutie-1669435/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-07-08",
       "slug": "2027-07-08-death-cab-for-cutie"
+    },
+    {
+      "id": "rr-2027-07-21-rainbow-kitten-surprise",
+      "source": "snapshot",
+      "sourceId": "1725702",
+      "name": "Rainbow Kitten Surprise",
+      "startAt": "2027-07-21T18:00:00",
+      "startLocal": "2027-07-21T18:00:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-rainbow-kitten-surprise"
+      ],
+      "artists": [
+        "artist-rainbow-kitten-surprise",
+        "artist-cigarettes-sunset"
+      ],
+      "artistNames": [
+        "Rainbow Kitten Surprise",
+        "Cigarettes @ Sunset"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1725702/rainbow-kitten-surprise-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/rainbow-kitten-surprise-1725702/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-07-21",
+      "slug": "2027-07-21-rainbow-kitten-surprise"
+    },
+    {
+      "id": "rr-2027-07-22-rainbow-kitten-surprise",
+      "source": "snapshot",
+      "sourceId": "1725706",
+      "name": "Rainbow Kitten Surprise",
+      "startAt": "2027-07-22T18:00:00",
+      "startLocal": "2027-07-22T18:00:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-rainbow-kitten-surprise"
+      ],
+      "artists": [
+        "artist-rainbow-kitten-surprise",
+        "artist-the-brook-and-the-bluff"
+      ],
+      "artistNames": [
+        "Rainbow Kitten Surprise",
+        "The Brook & The Bluff"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1725706/rainbow-kitten-surprise-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/rainbow-kitten-surprise-1725706/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-07-22",
+      "slug": "2027-07-22-rainbow-kitten-surprise"
+    },
+    {
+      "id": "rr-2027-07-24-cross-canadian-ragweed",
+      "source": "snapshot",
+      "sourceId": "1721121",
+      "name": "Cross Canadian Ragweed",
+      "startAt": "2027-07-24T19:30:00",
+      "startLocal": "2027-07-24T19:30:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-cross-canadian-ragweed"
+      ],
+      "artists": [
+        "artist-cross-canadian-ragweed",
+        "artist-with-special-guests-reckless-kelly",
+        "artist-micky-and-the-motorcars"
+      ],
+      "artistNames": [
+        "Cross Canadian Ragweed",
+        "with special guests Reckless Kelly",
+        "Micky and the Motorcars"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1721121/cross-canadian-ragweed-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/cross-canadian-ragweed-1721121/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-07-24",
+      "slug": "2027-07-24-cross-canadian-ragweed"
+    },
+    {
+      "id": "rr-2027-07-27-all-time-low-presents-so-wrong-it-s-right-forever",
+      "source": "snapshot",
+      "sourceId": "1719026",
+      "name": "All Time Low presents So Wrong, It's Right FOREVER",
+      "startAt": "2027-07-27T19:00:00",
+      "startLocal": "2027-07-27T19:00:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-all-time-low-presents-so-wrong-it-s-right-forever"
+      ],
+      "artists": [
+        "artist-all-time-low-presents-so-wrong-it-s-right-forever",
+        "artist-3oh-3",
+        "artist-we-the-kings"
+      ],
+      "artistNames": [
+        "All Time Low presents So Wrong, It's Right FOREVER",
+        "3OH!3",
+        "We The Kings"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1719026/all-time-low-presents-so-wrong-it-s-right-forever-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/all-time-low-presents-so-wrong-it-s-right-forever-1719026/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-07-27",
+      "slug": "2027-07-27-all-time-low-presents-so-wrong-it-s-right-forever"
     },
     {
       "id": "rr-2027-07-28-killer-queen",
@@ -887,7 +1489,7 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1644909/killer-queen-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/killer-queen-1644909/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-07-28",
       "slug": "2027-07-28-killer-queen"
     },
@@ -913,7 +1515,7 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1645219/leon-bridges-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/leon-bridges-1645219/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-08-03",
       "slug": "2027-08-03-leon-bridges"
     },
@@ -939,7 +1541,7 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1674999/mt-joy-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/mt-joy-1674999/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-08-12",
       "slug": "2027-08-12-mt-joy"
     },
@@ -965,7 +1567,7 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1675240/mt-joy-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/mt-joy-1675240/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-08-13",
       "slug": "2027-08-13-mt-joy"
     },
@@ -991,9 +1593,61 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1675489/mt-joy-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/mt-joy-1675489/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-08-14",
       "slug": "2027-08-14-mt-joy"
+    },
+    {
+      "id": "rr-2027-08-15-lenny-pearce-morning-show",
+      "source": "snapshot",
+      "sourceId": "1722403",
+      "name": "Lenny Pearce (Morning Show)",
+      "startAt": "2027-08-15T10:30:00",
+      "startLocal": "2027-08-15T10:30:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-lenny-pearce-morning-show"
+      ],
+      "artists": [
+        "artist-lenny-pearce-morning-show",
+        "artist-plus-special-guests"
+      ],
+      "artistNames": [
+        "Lenny Pearce (Morning Show)",
+        "Plus Special Guests"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1722403/lenny-pearce-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/lenny-pearce-1722403/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-08-15",
+      "slug": "2027-08-15-lenny-pearce-morning-show"
+    },
+    {
+      "id": "rr-2027-08-15-lenny-pearce-evening-show",
+      "source": "snapshot",
+      "sourceId": "1722453",
+      "name": "Lenny Pearce (Evening Show)",
+      "startAt": "2027-08-15T17:30:00",
+      "startLocal": "2027-08-15T17:30:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-lenny-pearce-evening-show"
+      ],
+      "artists": [
+        "artist-lenny-pearce-evening-show",
+        "artist-plus-special-guests"
+      ],
+      "artistNames": [
+        "Lenny Pearce (Evening Show)",
+        "Plus Special Guests"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1722453/lenny-pearce-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/lenny-pearce-1722453/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-08-15",
+      "slug": "2027-08-15-lenny-pearce-evening-show"
     },
     {
       "id": "rr-2027-08-30-sienna-spiro",
@@ -1015,7 +1669,7 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1655895/sienna-spiro-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/sienna-spiro-1655895/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-08-30",
       "slug": "2027-08-30-sienna-spiro"
     },
@@ -1039,7 +1693,7 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1215549/rod-stewart-one-last-time-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/rod-stewart-1215549/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-09-02",
       "slug": "2027-09-02-rod-stewart"
     },
@@ -1063,9 +1717,115 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1216092/rod-stewart-one-last-time-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/rod-stewart-one-last-time-1216092/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-09-03",
       "slug": "2027-09-03-rod-stewart"
+    },
+    {
+      "id": "rr-2027-09-04-dermot-kennedy-the-weight-of-the-woods-tour",
+      "source": "snapshot",
+      "sourceId": "1386297",
+      "name": "Dermot Kennedy: The Weight of the Woods Tour",
+      "startAt": "2027-09-04T19:30:00",
+      "startLocal": "2027-09-04T19:30:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-dermot-kennedy-the-weight-of-the-woods-tour"
+      ],
+      "artists": [
+        "artist-dermot-kennedy-the-weight-of-the-woods-tour",
+        "artist-jonah-kagen",
+        "artist-aaron-rowe"
+      ],
+      "artistNames": [
+        "Dermot Kennedy: The Weight of the Woods Tour",
+        "Jonah Kagen",
+        "Aaron Rowe"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1386297/dermot-kennedy-the-weight-of-the-woods-tour-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/dermot-kennedy-the-weight-of-the-woods-tour-1386297/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-09-04",
+      "slug": "2027-09-04-dermot-kennedy-the-weight-of-the-woods-tour"
+    },
+    {
+      "id": "rr-2027-09-05-gregory-alan-isakov",
+      "source": "snapshot",
+      "sourceId": "1732910",
+      "name": "Gregory Alan Isakov",
+      "startAt": "2027-09-05T19:00:00",
+      "startLocal": "2027-09-05T19:00:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-gregory-alan-isakov"
+      ],
+      "artists": [
+        "artist-gregory-alan-isakov",
+        "artist-iron-and-wine"
+      ],
+      "artistNames": [
+        "Gregory Alan Isakov",
+        "Iron & Wine"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1732910/gregory-alan-isakov-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/gregory-alan-isakov-1732910/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-09-05",
+      "slug": "2027-09-05-gregory-alan-isakov"
+    },
+    {
+      "id": "rr-2027-09-06-gregory-alan-isakov",
+      "source": "snapshot",
+      "sourceId": "1732911",
+      "name": "Gregory Alan Isakov",
+      "startAt": "2027-09-06T19:00:00",
+      "startLocal": "2027-09-06T19:00:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-gregory-alan-isakov"
+      ],
+      "artists": [
+        "artist-gregory-alan-isakov",
+        "artist-iron-and-wine"
+      ],
+      "artistNames": [
+        "Gregory Alan Isakov",
+        "Iron & Wine"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1732911/gregory-alan-isakov-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/gregory-alan-isakov-1732911/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-09-06",
+      "slug": "2027-09-06-gregory-alan-isakov"
+    },
+    {
+      "id": "rr-2027-09-07-gregory-alan-isakov",
+      "source": "snapshot",
+      "sourceId": "1732912",
+      "name": "Gregory Alan Isakov",
+      "startAt": "2027-09-07T19:00:00",
+      "startLocal": "2027-09-07T19:00:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-gregory-alan-isakov"
+      ],
+      "artists": [
+        "artist-gregory-alan-isakov",
+        "artist-iron-and-wine"
+      ],
+      "artistNames": [
+        "Gregory Alan Isakov",
+        "Iron & Wine"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1732912/gregory-alan-isakov-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/gregory-alan-isakov-1732912/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-09-07",
+      "slug": "2027-09-07-gregory-alan-isakov"
     },
     {
       "id": "rr-2027-09-16-get-the-led-out",
@@ -1087,7 +1847,7 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1644914/get-the-led-out-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/get-the-led-out-1644914/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-09-16",
       "slug": "2027-09-16-get-the-led-out"
     },
@@ -1113,7 +1873,7 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1690410/kings-of-leon-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/kings-of-leon-1690410/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-09-20",
       "slug": "2027-09-20-kings-of-leon"
     },
@@ -1139,9 +1899,83 @@
       "image": null,
       "ticketUrl": "https://www.axs.com/events/1640655/fontaines-d-c-tickets?skin=redrocks",
       "sourceUrl": "https://www.redrocksonline.com/events/fontaines-d-c-1640655/",
-      "verifiedAt": "2026-11-11",
+      "verifiedAt": "2026-12-13",
       "dateKey": "2027-10-13",
       "slug": "2027-10-13-fontaines-d-c"
+    },
+    {
+      "id": "rr-2027-10-24-godspeed-you-black-emperor-and-neurosis",
+      "source": "snapshot",
+      "sourceId": "1718824",
+      "name": "Godspeed You! Black Emperor & Neurosis",
+      "startAt": "2027-10-24T18:00:00",
+      "startLocal": "2027-10-24T18:00:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-godspeed-you-black-emperor-and-neurosis"
+      ],
+      "artists": [
+        "artist-godspeed-you-black-emperor-and-neurosis",
+        "artist-lankum"
+      ],
+      "artistNames": [
+        "Godspeed You! Black Emperor & Neurosis",
+        "Lankum"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1718824/godspeed-you-black-emperor-neurosis-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/godspeed-you-black-emperor-neurosis-1718824/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-10-24",
+      "slug": "2027-10-24-godspeed-you-black-emperor-and-neurosis"
+    },
+    {
+      "id": "rr-2027-11-03-hippie-sabotage-high-off-revolution-tour-2027",
+      "source": "snapshot",
+      "sourceId": "1732854",
+      "name": "Hippie Sabotage: High Off Revolution Tour 2027",
+      "startAt": "2027-11-03T19:00:00",
+      "startLocal": "2027-11-03T19:00:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-hippie-sabotage-high-off-revolution-tour-2027"
+      ],
+      "artists": [
+        "artist-hippie-sabotage-high-off-revolution-tour-2027"
+      ],
+      "artistNames": [
+        "Hippie Sabotage: High Off Revolution Tour 2027"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1732854/hippie-sabotage-high-off-revolution-tour-2027-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/hippie-sabotage-high-off-revolution-tour-2027-1732854/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-11-03",
+      "slug": "2027-11-03-hippie-sabotage-high-off-revolution-tour-2027"
+    },
+    {
+      "id": "rr-2027-11-14-lil-peep-live-forever",
+      "source": "snapshot",
+      "sourceId": "1723913",
+      "name": "Lil Peep: Live Forever",
+      "startAt": "2027-11-14T17:00:00",
+      "startLocal": "2027-11-14T17:00:00",
+      "venueId": "red-rocks-amphitheatre",
+      "headliners": [
+        "artist-lil-peep-live-forever"
+      ],
+      "artists": [
+        "artist-lil-peep-live-forever"
+      ],
+      "artistNames": [
+        "Lil Peep: Live Forever"
+      ],
+      "image": null,
+      "ticketUrl": "https://www.axs.com/events/1723913/lil-peep-live-forever-tickets?skin=redrocks",
+      "sourceUrl": "https://www.redrocksonline.com/events/lil-peep-live-forever-1723913/",
+      "verifiedAt": "2026-12-13",
+      "dateKey": "2027-11-14",
+      "slug": "2027-11-14-lil-peep-live-forever"
     }
   ]
 }

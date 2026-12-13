@@ -416,6 +416,13 @@ export const upcomingRedRocksShows: RedRocksShow[] = [
     "time": "7:00 PM"
   },
   {
+    "isoDate": "2027-03-24",
+    "formattedDate": "Wednesday, March 24, 2027",
+    "artist": "Porter Robinson B2B Ninajirachi",
+    "support": "Dylan Brady",
+    "time": "6:00 PM"
+  },
+  {
     "isoDate": "2027-03-25",
     "formattedDate": "Thursday, March 25, 2027",
     "artist": "Porter Robinson B2B Ninajirachi",
@@ -472,6 +479,13 @@ export const upcomingRedRocksShows: RedRocksShow[] = [
     "time": "6:00 PM"
   },
   {
+    "isoDate": "2027-04-14",
+    "formattedDate": "Wednesday, April 14, 2027",
+    "artist": "Barry Can't Swim",
+    "support": "Silva Bumpa, The Avalanches (DJ Set), HAAi",
+    "time": "6:30 PM"
+  },
+  {
     "isoDate": "2027-04-16",
     "formattedDate": "Friday, April 16, 2027",
     "artist": "Bilmuri",
@@ -488,6 +502,13 @@ export const upcomingRedRocksShows: RedRocksShow[] = [
   {
     "isoDate": "2027-04-18",
     "formattedDate": "Sunday, April 18, 2027",
+    "artist": "Sublime",
+    "support": "Lineup to be announced",
+    "time": "6:00 PM"
+  },
+  {
+    "isoDate": "2027-04-20",
+    "formattedDate": "Tuesday, April 20, 2027",
     "artist": "Sublime",
     "support": "Lineup to be announced",
     "time": "6:00 PM"
@@ -514,6 +535,13 @@ export const upcomingRedRocksShows: RedRocksShow[] = [
     "time": "7:30 PM"
   },
   {
+    "isoDate": "2027-04-29",
+    "formattedDate": "Thursday, April 29, 2027",
+    "artist": "Sam Fender: North America Tour '27",
+    "support": "Lineup to be announced",
+    "time": "8:00 PM"
+  },
+  {
     "isoDate": "2027-04-30",
     "formattedDate": "Friday, April 30, 2027",
     "artist": "Two Friends: Big Bootie World",
@@ -526,6 +554,13 @@ export const upcomingRedRocksShows: RedRocksShow[] = [
     "artist": "Cloonee",
     "support": "Lineup to be announced",
     "time": "8:00 PM"
+  },
+  {
+    "isoDate": "2027-05-05",
+    "formattedDate": "Wednesday, May 5, 2027",
+    "artist": "Jack White",
+    "support": "Lineup to be announced",
+    "time": "7:30 PM"
   },
   {
     "isoDate": "2027-05-07",
@@ -570,10 +605,24 @@ export const upcomingRedRocksShows: RedRocksShow[] = [
     "time": "7:00 PM"
   },
   {
+    "isoDate": "2027-05-15",
+    "formattedDate": "Saturday, May 15, 2027",
+    "artist": "Jason Isbell and the 400 Unit & Drive-By Truckers",
+    "support": "Lineup to be announced",
+    "time": "7:00 PM"
+  },
+  {
     "isoDate": "2027-05-16",
     "formattedDate": "Sunday, May 16, 2027",
     "artist": "Remi Wolf",
     "support": "Annabelle Dinda",
+    "time": "7:00 PM"
+  },
+  {
+    "isoDate": "2027-05-17",
+    "formattedDate": "Monday, May 17, 2027",
+    "artist": "Remi Wolf",
+    "support": "with special guest Annabelle Dinda",
     "time": "7:00 PM"
   },
   {
@@ -591,6 +640,27 @@ export const upcomingRedRocksShows: RedRocksShow[] = [
     "time": "7:30 PM"
   },
   {
+    "isoDate": "2027-05-24",
+    "formattedDate": "Monday, May 24, 2027",
+    "artist": "Chris Tomlin: Worship Under the Stars",
+    "support": "Lineup to be announced",
+    "time": "7:30 PM"
+  },
+  {
+    "isoDate": "2027-05-25",
+    "formattedDate": "Tuesday, May 25, 2027",
+    "artist": "CROWDED HOUSE - The Far Beyond Tour 2027",
+    "support": "Lineup to be announced",
+    "time": "7:30 PM"
+  },
+  {
+    "isoDate": "2027-05-26",
+    "formattedDate": "Wednesday, May 26, 2027",
+    "artist": "Megadeth: Vaccination of the Nations Tour",
+    "support": "Anthrax, Kerry King",
+    "time": "7:00 PM"
+  },
+  {
     "isoDate": "2027-05-27",
     "formattedDate": "Thursday, May 27, 2027",
     "artist": "A Perfect Circle with special guest THE CULT",
@@ -598,11 +668,32 @@ export const upcomingRedRocksShows: RedRocksShow[] = [
     "time": "7:30 PM"
   },
   {
+    "isoDate": "2027-06-01",
+    "formattedDate": "Tuesday, June 1, 2027",
+    "artist": "Nelly & Ashanti",
+    "support": "Jadakiss, Lloyd",
+    "time": "6:30 PM"
+  },
+  {
+    "isoDate": "2027-06-03",
+    "formattedDate": "Thursday, June 3, 2027",
+    "artist": "Hermanos Gutiérrez",
+    "support": "with The Colorado Symphony",
+    "time": "6:00 PM"
+  },
+  {
     "isoDate": "2027-06-07",
     "formattedDate": "Monday, June 7, 2027",
     "artist": "Stick Figure",
     "support": "The Movement, Harry Mack, SensaMotion",
     "time": "6:00 PM"
+  },
+  {
+    "isoDate": "2027-06-08",
+    "formattedDate": "Tuesday, June 8, 2027",
+    "artist": "Jackson Browne",
+    "support": "Lineup to be announced",
+    "time": "7:30 PM"
   },
   {
     "isoDate": "2027-06-10",
@@ -619,11 +710,53 @@ export const upcomingRedRocksShows: RedRocksShow[] = [
     "time": "8:00 PM"
   },
   {
+    "isoDate": "2027-06-12",
+    "formattedDate": "Saturday, June 12, 2027",
+    "artist": "Big Head Todd and the Monsters",
+    "support": "George Thorogood & The Destroyers, Roger Clyne & The Peacemakers",
+    "time": "6:00 PM"
+  },
+  {
+    "isoDate": "2027-06-13",
+    "formattedDate": "Sunday, June 13, 2027",
+    "artist": "Heilung",
+    "support": "Lineup to be announced",
+    "time": "7:00 PM"
+  },
+  {
+    "isoDate": "2027-06-18",
+    "formattedDate": "Friday, June 18, 2027",
+    "artist": "Wiz Khalifa",
+    "support": "Fetty Wap, OhGeesy, Chevy Woods, DJ Bonics",
+    "time": "6:00 PM"
+  },
+  {
+    "isoDate": "2027-06-19",
+    "formattedDate": "Saturday, June 19, 2027",
+    "artist": "O.A.R.'s Colorado Road Trip 2027",
+    "support": "Congress The Band, Naomi Carman",
+    "time": "6:30 PM"
+  },
+  {
+    "isoDate": "2027-06-20",
+    "formattedDate": "Sunday, June 20, 2027",
+    "artist": "Stephen Wilson Jr. - Impression of a Human Tour",
+    "support": "Lineup to be announced",
+    "time": "7:30 PM"
+  },
+  {
     "isoDate": "2027-06-21",
     "formattedDate": "Monday, June 21, 2027",
     "artist": "Papa Roach: Rise of the Roach Tour",
     "support": "Ice Nine Kills, Ninth Key",
     "time": "7:00 PM"
+  },
+  {
+    "isoDate": "2027-06-24",
+    "formattedDate": "Thursday, June 24, 2027",
+    "artist": "Third Eye Blind & 311",
+    "support": "Saves The Day",
+    "time": "6:15 PM"
   },
   {
     "isoDate": "2027-07-06",
@@ -637,6 +770,34 @@ export const upcomingRedRocksShows: RedRocksShow[] = [
     "formattedDate": "Thursday, July 8, 2027",
     "artist": "Death Cab for Cutie",
     "support": "SML",
+    "time": "7:00 PM"
+  },
+  {
+    "isoDate": "2027-07-21",
+    "formattedDate": "Wednesday, July 21, 2027",
+    "artist": "Rainbow Kitten Surprise",
+    "support": "Cigarettes @ Sunset",
+    "time": "6:00 PM"
+  },
+  {
+    "isoDate": "2027-07-22",
+    "formattedDate": "Thursday, July 22, 2027",
+    "artist": "Rainbow Kitten Surprise",
+    "support": "The Brook & The Bluff",
+    "time": "6:00 PM"
+  },
+  {
+    "isoDate": "2027-07-24",
+    "formattedDate": "Saturday, July 24, 2027",
+    "artist": "Cross Canadian Ragweed",
+    "support": "with special guests Reckless Kelly, Micky and the Motorcars",
+    "time": "7:30 PM"
+  },
+  {
+    "isoDate": "2027-07-27",
+    "formattedDate": "Tuesday, July 27, 2027",
+    "artist": "All Time Low presents So Wrong, It's Right FOREVER",
+    "support": "3OH!3, We The Kings",
     "time": "7:00 PM"
   },
   {
@@ -675,6 +836,20 @@ export const upcomingRedRocksShows: RedRocksShow[] = [
     "time": "7:00 PM"
   },
   {
+    "isoDate": "2027-08-15",
+    "formattedDate": "Sunday, August 15, 2027",
+    "artist": "Lenny Pearce (Evening Show)",
+    "support": "Plus Special Guests",
+    "time": "5:30 PM"
+  },
+  {
+    "isoDate": "2027-08-15",
+    "formattedDate": "Sunday, August 15, 2027",
+    "artist": "Lenny Pearce (Morning Show)",
+    "support": "Plus Special Guests",
+    "time": "10:30 AM"
+  },
+  {
     "isoDate": "2027-08-30",
     "formattedDate": "Monday, August 30, 2027",
     "artist": "Sienna Spiro",
@@ -696,6 +871,34 @@ export const upcomingRedRocksShows: RedRocksShow[] = [
     "time": "7:30 PM"
   },
   {
+    "isoDate": "2027-09-04",
+    "formattedDate": "Saturday, September 4, 2027",
+    "artist": "Dermot Kennedy: The Weight of the Woods Tour",
+    "support": "Jonah Kagen, Aaron Rowe",
+    "time": "7:30 PM"
+  },
+  {
+    "isoDate": "2027-09-05",
+    "formattedDate": "Sunday, September 5, 2027",
+    "artist": "Gregory Alan Isakov",
+    "support": "Iron & Wine",
+    "time": "7:00 PM"
+  },
+  {
+    "isoDate": "2027-09-06",
+    "formattedDate": "Monday, September 6, 2027",
+    "artist": "Gregory Alan Isakov",
+    "support": "Iron & Wine",
+    "time": "7:00 PM"
+  },
+  {
+    "isoDate": "2027-09-07",
+    "formattedDate": "Tuesday, September 7, 2027",
+    "artist": "Gregory Alan Isakov",
+    "support": "Iron & Wine",
+    "time": "7:00 PM"
+  },
+  {
     "isoDate": "2027-09-16",
     "formattedDate": "Thursday, September 16, 2027",
     "artist": "Get The Led Out",
@@ -715,5 +918,26 @@ export const upcomingRedRocksShows: RedRocksShow[] = [
     "artist": "Fontaines D.C.",
     "support": "Iceage",
     "time": "7:30 PM"
+  },
+  {
+    "isoDate": "2027-10-24",
+    "formattedDate": "Sunday, October 24, 2027",
+    "artist": "Godspeed You! Black Emperor & Neurosis",
+    "support": "Lankum",
+    "time": "6:00 PM"
+  },
+  {
+    "isoDate": "2027-11-03",
+    "formattedDate": "Wednesday, November 3, 2027",
+    "artist": "Hippie Sabotage: High Off Revolution Tour 2027",
+    "support": "Lineup to be announced",
+    "time": "7:00 PM"
+  },
+  {
+    "isoDate": "2027-11-14",
+    "formattedDate": "Sunday, November 14, 2027",
+    "artist": "Lil Peep: Live Forever",
+    "support": "Lineup to be announced",
+    "time": "5:00 PM"
   }
 ] as const;

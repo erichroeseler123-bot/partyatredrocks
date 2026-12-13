@@ -42,7 +42,7 @@ test("getUpcomingEventsCatalog bridges late-2026 shows into verified 2027 Red Ro
     );
   }
 
-  // Post-Nov-16 2026 rollover: seamlessly selects first official 2027 concert (2027-03-25 Porter Robinson B2B Ninajirachi)
+  // Post-Nov-16 2026 rollover: seamlessly selects first official 2027 concert (2027-03-24 Porter Robinson B2B Ninajirachi)
   const fromNov16 = await getUpcomingEventsCatalog({
     scopes: ["redrocks"],
     fromDateKey: "2026-11-16",
@@ -50,26 +50,26 @@ test("getUpcomingEventsCatalog bridges late-2026 shows into verified 2027 Red Ro
     venueId: "red-rocks-amphitheatre",
   });
 
-  assert.equal(fromNov16.length, 43);
-  assert.equal(fromNov16[0]?.dateKey, "2027-03-25");
+  assert.equal(fromNov16.length, 75);
+  assert.equal(fromNov16[0]?.dateKey, "2027-03-24");
   assert.equal(fromNov16[0]?.name, "Porter Robinson B2B Ninajirachi");
   assert.equal(
     fromNov16[0]?.sourceUrl,
-    "https://www.redrocksonline.com/events/porter-robinson-b2b-ninajirachi-1644262/"
+    "https://www.redrocksonline.com/events/porter-robinson-b2b-ninajirachi-1674914/"
   );
-  assert.equal(fromNov16.at(-1)?.dateKey, "2027-10-13");
-  assert.equal(fromNov16.at(-1)?.name, "Fontaines D.C.");
+  assert.equal(fromNov16.at(-1)?.dateKey, "2027-11-14");
+  assert.equal(fromNov16.at(-1)?.name, "Lil Peep: Live Forever");
 });
 
 test("getUpcomingEventsCatalog handles empty future windows and unannounced venue years without cross-venue or fabricated shows", async () => {
   // Post-last-verified-2027 show returns empty array cleanly so UI shows truthful custom-date / presale experience
-  const afterOct2027 = await getUpcomingEventsCatalog({
+  const afterNov2027 = await getUpcomingEventsCatalog({
     scopes: ["redrocks"],
-    fromDateKey: "2027-11-01",
+    fromDateKey: "2027-12-01",
     years: [2027, 2028],
     venueId: "red-rocks-amphitheatre",
   });
-  assert.deepEqual(afterOct2027, []);
+  assert.deepEqual(afterNov2027, []);
 
   // Custom empty loader test (simulating zero announced 2027 concerts)
   const emptyRollover = await getUpcomingEventsCatalog({
@@ -117,15 +117,15 @@ test("all 2027 Red Rocks ledger and snapshot entries are source-verified against
     readFileSync(path.join(ROOT, "data", "snapshots", "events", "redrocks-2027.json"), "utf8")
   ) as { verifiedAt?: string; year?: number; events?: NormalizedEvent[] };
 
-  assert.equal(ledgerRaw.length, 43);
+  assert.equal(ledgerRaw.length, 75);
   assert.equal(snapshotRaw.year, 2027);
-  assert.equal(snapshotRaw.verifiedAt, "2026-11-11");
-  assert.equal(snapshotRaw.events?.length, 43);
+  assert.equal(snapshotRaw.verifiedAt, "2026-12-13");
+  assert.equal(snapshotRaw.events?.length, 75);
 
   for (const event of snapshotRaw.events ?? []) {
     assert.equal(event.venueId, "red-rocks-amphitheatre");
     assert.match(event.dateKey, /^2027-\d{2}-\d{2}$/);
-    assert.equal(event.verifiedAt, "2026-11-11");
+    assert.equal(event.verifiedAt, "2026-12-13");
     assert.match(
       String(event.sourceUrl || ""),
       /^https:\/\/www\.redrocksonline\.com\/events\/[a-z0-9-]+-\d+\/$/
