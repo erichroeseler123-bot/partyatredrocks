@@ -14,7 +14,7 @@ import {
 const SITE = "https://www.partyatredrocks.com";
 
 export const metadata: Metadata = {
-  title: "Manage Booking & Private Reservation Lookup | Party at Red Rocks",
+  title: "Manage Booking & Private Reservation Lookup",
   description:
     `Look up an existing Party at Red Rocks reservation or reserve private Red Rocks transportation (${SUBURBAN_ALL_IN_TOTAL_LABEL} Suburban total / ${VAN_ALL_IN_TOTAL_LABEL} Van total, including 4% Booking fee).`,
   alternates: { canonical: `${SITE}/booking` },

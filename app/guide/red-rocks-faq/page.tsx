@@ -1,10 +1,11 @@
 import Link from "next/link";
 import type { HandoffSearchParams } from "@/lib/parrHandoff";
 import { buildBookingHref } from "@/lib/parrHandoff";
+import { buildGuideArticleJsonLd } from "@/lib/seo/articleJsonLd";
 
 export const metadata = {
   alternates: { canonical: "https://www.partyatredrocks.com/guide/red-rocks-faq" },
-  title: "Red Rocks FAQ | Party at Red Rocks",
+  title: "Red Rocks FAQ",
   description:
     "Everything people actually need: private pickup timing, return plan, what to bring, cancellation rules, and common Red Rocks transportation questions.",
 };
@@ -38,8 +39,16 @@ export default async function RedRocksFAQ({
     searchParams: sp,
   });
 
+  const articleJsonLd = buildGuideArticleJsonLd({
+    title: "Red Rocks Transportation FAQ",
+    description:
+      "Private pickup timing, post-encore return plan, what to bring, cancellation rules, and common Red Rocks transportation questions.",
+    path: "/guide/red-rocks-faq",
+  });
+
   return (
     <main className="min-h-screen bg-surface px-6 py-20 text-white">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <section>
         <div className="mx-auto max-w-5xl">
           <p className="text-[11px] font-black uppercase tracking-[0.25em] text-muted">

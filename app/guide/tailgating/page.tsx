@@ -4,6 +4,7 @@ import { CarFront, ShieldCheck } from "lucide-react";
 import { GuideLocalInfo } from "@/components/guide/GuideLocalInfo";
 import { GuideVisualHero } from "@/components/guide/GuideVisualHero";
 import { guideVisuals } from "@/lib/guideVisuals";
+import { buildGuideArticleJsonLd } from "@/lib/seo/articleJsonLd";
 
 const PRIVATE_HREF = "/book/red-rocks-amphitheatre/private";
 
@@ -31,8 +32,17 @@ const privateBenefits = [
 ];
 
 export default function TailgatingGuidePage() {
+  const articleJsonLd = buildGuideArticleJsonLd({
+    title: "Red Rocks Tailgating Guide",
+    description:
+      "Tailgating strategy, parking reality, and the private transportation option that keeps the night cleaner for your group.",
+    path: "/guide/tailgating",
+    image: guideVisuals.tailgating.imageSrc,
+  });
+
   return (
     <main className="bg-[#050816] px-4 pb-14 pt-24 text-white sm:px-6 lg:px-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <section className="mx-auto flex max-w-[1440px] flex-col gap-8">
         <GuideVisualHero
           eyebrow={guideVisuals.tailgating.eyebrow}

@@ -7,7 +7,7 @@ const SUV = PARR_2027_OPTION_B_PRICING_AUTHORITY.suv;
 const VAN = PARR_2027_OPTION_B_PRICING_AUTHORITY.van;
 
 export const metadata: Metadata = {
-  title: "Professional Transportation & Safety Standards | Party at Red Rocks",
+  title: "Professional Transportation & Safety Standards",
   description:
     `Commercial passenger licensing, driver background vetting, commercial insurance, and upfront all-in group pricing (${SUV.allInTotalFormatted} Suburban / ${VAN.allInTotalFormatted} Van total) for Red Rocks concerts.`,
   alternates: { canonical: `${SITE}/guide/safety-and-legitimacy` },

@@ -42,7 +42,7 @@ export async function generateMetadata({
   const venueMedia = getBookingVenueImage(venue);
   if (venue === "red-rocks-amphitheatre") {
     return {
-      title: "Book Private Red Rocks Transportation | Party at Red Rocks",
+      title: "Book Private Red Rocks Transportation",
       description:
         "Book Private Suburban transportation to Red Rocks or upgrade to a private van.",
       alternates: { canonical: "https://www.partyatredrocks.com/book/red-rocks-amphitheatre" },

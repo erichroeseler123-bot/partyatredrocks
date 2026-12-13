@@ -8,7 +8,7 @@ const SITE = "https://www.partyatredrocks.com";
 const FEATURED_SOCIAL_IMAGE = pageVisuals.social.shareImage;
 
 export const metadata: Metadata = {
-  title: pageVisuals.social.title,
+  title: { absolute: pageVisuals.social.title },
   description: pageVisuals.social.description,
   alternates: { canonical: `${SITE}/social` },
   openGraph: {

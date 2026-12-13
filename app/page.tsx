@@ -19,7 +19,7 @@ export const revalidate = 300;
 const SITE = "https://www.partyatredrocks.com";
 
 export const metadata: Metadata = {
-  title: "Red Rocks Shuttle & Private Group Transportation | Party at Red Rocks",
+  title: { absolute: "Red Rocks Shuttle & Private Group Transportation | Party at Red Rocks" },
   description: BOOKING_COPY.meta.homeDescription,
   alternates: { canonical: `${SITE}/` },
   openGraph: {

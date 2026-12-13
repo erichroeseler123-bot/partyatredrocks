@@ -5,22 +5,23 @@ import { DccSourceCitations } from "@/components/shared/DccSourceCitations";
 import { getFaqRowsWithGlobal } from "@/lib/faqs/getFaqs";
 import { buildFaqPageJsonLd } from "@/lib/faqs/schema";
 import { guideVisuals } from "@/lib/guideVisuals";
+import { buildGuideArticleJsonLd } from "@/lib/seo/articleJsonLd";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_ORIGIN || "https://www.partyatredrocks.com";
 
 export const metadata = {
-  title: "Best Post-Show Pickup Plan at Red Rocks (2026)",
+  title: "Best Post-Show Pickup Plan at Red Rocks (2027)",
   description:
-    "How to avoid getting stranded after Red Rocks: meet-point strategy, timing choices, and fallback plans for sold-out nights.",
+    "How to avoid getting stranded after Red Rocks: meet-point strategy, Jurassic Lot rideshare reality, and private vehicle return plans for 2027 sellout nights.",
   alternates: {
     canonical: "/guide/show-night-strategy/post-show-pickup-plan",
   },
 };
 
 const actionLinks = [
-  { href: "/book", label: "Book a Ride" },
-  { href: "/week/red-rocks", label: "This Week at Red Rocks" },
-  { href: "/guide/transportation/shuttle-vs-uber", label: "Shuttle vs Uber" },
+  { href: "/book/red-rocks-amphitheatre/private", label: "Book Private Ride" },
+  { href: "/red-rocks/concerts", label: "2027 Red Rocks Concerts" },
+  { href: "/guide/compare", label: "Compare Ride Options" },
   { href: "/guide/parking", label: "Parking Guide" },
 ] as const;
 
@@ -71,9 +72,18 @@ export default async function Page() {
     ],
   };
 
+  const articleJsonLd = buildGuideArticleJsonLd({
+    title: "Best Post-Show Pickup Plan at Red Rocks (2027)",
+    description:
+      "How to avoid getting stranded after Red Rocks: meet-point strategy, Jurassic Lot rideshare reality, and private vehicle return plans for 2027 sellout nights.",
+    path: "/guide/show-night-strategy/post-show-pickup-plan",
+    image: guideVisuals.pickup.imageSrc,
+  });
+
   return (
     <main className="min-h-screen bg-surface px-6 py-20 text-white">
       <section className="mx-auto max-w-5xl">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
 
@@ -95,7 +105,7 @@ export default async function Page() {
           </ol>
           <div className="mt-6 flex flex-wrap gap-3">
             {actionLinks.map((item) => (
-              <Link key={item.href} className={item.label === "Book a Ride" ? "btn-primary" : "btn-ghost"} href={item.href}>
+              <Link key={item.href} className={item.label === "Book Private Ride" ? "btn-primary" : "btn-ghost"} href={item.href}>
                 {item.label}
               </Link>
             ))}

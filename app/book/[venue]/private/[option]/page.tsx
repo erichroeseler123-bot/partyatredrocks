@@ -71,7 +71,7 @@ export async function generateMetadata({
   if (!rideOption) return {};
   if (!isPublicPrivateRideSlug(option)) {
     return {
-      title: `${rideOption.title} | Party at Red Rocks`,
+      title: rideOption.title,
       robots: { index: false, follow: false },
     };
   }

@@ -31,7 +31,7 @@ async function readDocs(year = 2026): Promise<SearchDoc[]> {
 
 
 export const metadata = {
-  title: "Search Colorado Concerts & Artists | Party at Red Rocks",
+  title: "Search Colorado Concerts & Artists",
   description: "Search artists and concerts across Red Rocks Amphitheatre and Front Range venues.",
   alternates: { canonical: "https://www.partyatredrocks.com/search" },
   robots: { index: false, follow: true },

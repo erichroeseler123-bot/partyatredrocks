@@ -25,7 +25,7 @@ import { siteOrigin } from "@/lib/square";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Marriott West Manager | Party at Red Rocks",
+  title: "Marriott West Manager",
   robots: { index: false, follow: false },
 };
 

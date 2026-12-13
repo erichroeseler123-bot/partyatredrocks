@@ -35,7 +35,7 @@ type ScheduleEvent = {
 };
 
 export const metadata: Metadata = {
-  title: "Red Rocks Amphitheatre 2026–2027 Concert Schedule | Party at Red Rocks Shuttle",
+  title: "Red Rocks Amphitheatre 2026–2027 Concert Schedule & Private Rides",
   description:
     "Red Rocks 2026–2027 concert schedule with month-by-month listings, show pages, and direct private shuttle booking links.",
   robots: {

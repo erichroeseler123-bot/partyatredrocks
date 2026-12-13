@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { SUBURBAN_ALL_IN_TOTAL_LABEL, VAN_ALL_IN_TOTAL_LABEL } from "@/lib/rideCatalog";
 
 export const metadata: Metadata = {
-  title: "Page Not Found | Party at Red Rocks",
+  title: "Page Not Found",
   description:
     "This artist, event, or page does not have an active published listing yet. Browse announced 2027 Red Rocks concerts or search artists.",
   robots: {

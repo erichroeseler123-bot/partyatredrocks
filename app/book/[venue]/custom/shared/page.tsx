@@ -13,7 +13,7 @@ export async function generateMetadata({
   const { venue } = await params;
   if (venue !== "red-rocks-amphitheatre") return {};
   return {
-    title: "Private Red Rocks Transportation | Party at Red Rocks",
+    title: "Private Red Rocks Transportation",
     robots: { index: false, follow: false },
     alternates: { canonical: "https://www.partyatredrocks.com/book/red-rocks-amphitheatre/private/suv" },
   };

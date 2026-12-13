@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Red Rocks & Colorado Venue Photo Gallery | Party at Red Rocks",
+  title: "Red Rocks & Colorado Venue Photo Gallery",
   description:
     "Verified photographs of Red Rocks Amphitheatre, Upper North and South lot approaches, Downtown Denver pickup corridors, and Front Range concert venues.",
   alternates: { canonical: "https://www.partyatredrocks.com/gallery" },

@@ -163,11 +163,11 @@ function futureBookingPathForEvent(e: ShowEvent): string {
 }
 
 function pickTitle(e: ShowEvent | null, id: string, isPast: boolean) {
-  if (!e) return `Event ${id} | Party at Red Rocks`;
+  if (!e) return `Event ${id}`;
   const venue = e.venue?.siteName ? ` at ${e.venue.siteName}` : "";
   const date = e.datetime_local ? ` | ${fmtDate(e.datetime_local)}` : "";
   if (isPast) {
-    return `${e.title}${venue}${date} (Completed Concert) | Party at Red Rocks`;
+    return `${e.title}${venue}${date} (Completed Concert)`;
   }
   return `${e.title}${venue}${date} | ${isRedRocksSlug(e.venue?.siteSlug) ? "Private Transportation" : "Transportation"}`;
 }
@@ -463,7 +463,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!e) {
     return {
-      title: `Event ${raw} | Party at Red Rocks`,
+      title: `Event ${raw}`,
       robots: { index: false, follow: true },
     };
   }

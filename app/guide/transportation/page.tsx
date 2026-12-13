@@ -2,6 +2,7 @@ import Link from "next/link";
 import { GuideLocalInfo } from "@/components/guide/GuideLocalInfo";
 import { GuideVisualHero } from "@/components/guide/GuideVisualHero";
 import { guideVisuals } from "@/lib/guideVisuals";
+import { buildGuideArticleJsonLd } from "@/lib/seo/articleJsonLd";
 
 export const metadata = {
   alternates: { canonical: "https://www.partyatredrocks.com/guide/transportation" },
@@ -10,8 +11,17 @@ export const metadata = {
 };
 
 export default function Page() {
+  const articleJsonLd = buildGuideArticleJsonLd({
+    title: "Red Rocks Transportation Guide",
+    description:
+      "Private transportation vs rideshare, parking tradeoffs, and how to plan the ride home after a Red Rocks show.",
+    path: "/guide/transportation",
+    image: guideVisuals.transportation.imageSrc,
+  });
+
   return (
     <main className="min-h-screen bg-surface text-white px-6 py-20">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <div className="max-w-4xl mx-auto">
         <GuideVisualHero
           eyebrow={guideVisuals.transportation.eyebrow}

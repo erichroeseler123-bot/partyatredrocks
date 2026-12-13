@@ -77,7 +77,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // If invalid slug: let the page 404, but metadata should still be sane.
   if (!def) {
     return {
-      title: "Music Scenes | Party at Red Rocks",
+      title: "Music Scenes",
       description:
         "Browse Colorado music scenes, upcoming shows, and venues connected to Red Rocks and Denver concerts.",
       robots: { index: false, follow: true },
@@ -85,7 +85,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const url = `${SITE}/scene/${def.slug}`;
-  const title = `${def.title} | Party at Red Rocks`;
+  const title = def.title;
+  const socialTitle = `${def.title} | Party at Red Rocks`;
   const description = def.description || def.tagline;
 
   return {
@@ -94,7 +95,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: def.keywords,
     alternates: { canonical: url },
     openGraph: {
-      title,
+      title: socialTitle,
       description,
       url,
       siteName: "Party at Red Rocks",
@@ -103,7 +104,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: socialTitle,
       description,
       images: [`${SITE}/og-default.jpg`],
     },

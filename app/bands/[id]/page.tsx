@@ -74,7 +74,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ctx = await resolveBandContext(id);
   const cleanId = decodeURIComponent(id).trim();
   return {
-    title: ctx ? `${ctx.artist.name} | Colorado Tour Archive | Party at Red Rocks` : "Artist Profile | Party at Red Rocks",
+    title: ctx ? `${ctx.artist.name} | Colorado Tour Archive` : "Artist Profile",
     alternates: { canonical: `https://www.partyatredrocks.com/bands/${encodeURIComponent(cleanId)}` },
     robots: {
       index: ctx ? ctx.decision.index : false,

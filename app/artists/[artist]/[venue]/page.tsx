@@ -96,7 +96,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!matching.length || decision.action === "not_found_404" || decision.action === "gone_410") {
     return {
-      title: "Artist Venue Guide | Party at Red Rocks",
+      title: "Artist Venue Guide",
       robots: { index: false, follow: false },
     };
   }

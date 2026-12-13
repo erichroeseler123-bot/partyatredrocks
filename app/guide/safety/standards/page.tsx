@@ -1,6 +1,6 @@
 
 export const metadata = {
-  title: "Colorado PUC Licensing, Driver Vetting & Insurance Standards | Party at Red Rocks",
+  title: "Colorado PUC Licensing, Driver Vetting & Insurance Standards",
   description: "Learn about Party at Red Rocks' Colorado PUC LL-02649 authority, fingerprint driver background checks, vehicle inspections, and commercial liability coverage.",
   alternates: { canonical: "https://www.partyatredrocks.com/guide/safety/standards" },
 };

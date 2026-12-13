@@ -2,6 +2,7 @@ import Link from "next/link";
 import { GuideVisualHero } from "@/components/guide/GuideVisualHero";
 import { DccSourceCitations } from "@/components/shared/DccSourceCitations";
 import { guideVisuals } from "@/lib/guideVisuals";
+import { buildGuideArticleJsonLd } from "@/lib/seo/articleJsonLd";
 
 const PRIVATE_HREF = "/book/red-rocks-amphitheatre/private";
 
@@ -13,11 +14,20 @@ export const metadata = {
 };
 
 export default function BagPolicy() {
+  const articleJsonLd = buildGuideArticleJsonLd({
+    title: "Red Rocks Bag Policy: Single-Pocket Rule, Dimensions & Clear Bags",
+    description:
+      "Official Red Rocks bag dimensions, single-pocket backpack rules, hydration pack limits, and keeping extra gear locked in your private vehicle.",
+    path: "/guide/logistics/bag-policy",
+    image: guideVisuals.policy.imageSrc,
+  });
+
   return (
     <main className="mx-auto max-w-5xl px-6 py-16 text-white">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <GuideVisualHero
         eyebrow={guideVisuals.policy.eyebrow}
-        title={'Red Rocks Bag Policy 2026: The "Single-Pocket" Rule'}
+        title={'Red Rocks Bag Policy 2027: The "Single-Pocket" Rule'}
         copy="Do not get turned away at the gate. Then make sure your group has its transportation plan settled before show night."
         imageSrc={guideVisuals.policy.imageSrc}
         imageAlt={guideVisuals.policy.imageAlt}

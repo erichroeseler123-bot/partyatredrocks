@@ -38,7 +38,7 @@ function first(sp: SP, key: string) {
 
 
 export const metadata = {
-  title: "Red Rocks Amphitheatre Venue Guide, Concerts & Private Rides | Party at Red Rocks",
+  title: "Red Rocks Amphitheatre Venue Guide, Concerts & Private Rides",
   description: `Red Rocks Amphitheatre venue guide: 2027 concert schedule, Upper North Lot tailgating, elevation & stair tips, and private Suburban (${SUBURBAN_ALL_IN_TOTAL_LABEL} total: ${SUBURBAN_ITEMIZED_LABEL}) & Van (${VAN_ALL_IN_TOTAL_LABEL} total: ${VAN_ITEMIZED_LABEL}) rides.`,
   alternates: { canonical: "https://www.partyatredrocks.com/venues/red-rocks-amphitheatre" },
 };

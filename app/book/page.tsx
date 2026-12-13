@@ -10,7 +10,7 @@ import {
 
 export const metadata = {
   robots: { index: false, follow: true },
-  title: "Book Private Red Rocks Transportation | Party at Red Rocks",
+  title: "Book Private Red Rocks Transportation",
   description: "Start with Private Suburban transportation to Red Rocks or upgrade to a private van.",
 };
 

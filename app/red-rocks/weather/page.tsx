@@ -1,13 +1,14 @@
 import Link from "next/link";
 import type { HandoffSearchParams } from "@/lib/parrHandoff";
 import { buildBookingHref } from "@/lib/parrHandoff";
+import { buildGuideArticleJsonLd } from "@/lib/seo/articleJsonLd";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_ORIGIN || "https://www.partyatredrocks.com";
 
 export const metadata = {
-  title: "Red Rocks Weather & Concert Night Forecast 2026 | What to Expect",
+  title: "Red Rocks Weather & Concert Night Forecast 2027 | What to Expect",
   description:
-    "Red Rocks Amphitheatre weather guide for 2026 concerts. Typical temps, wind, rain risk, altitude effects, and how weather can affect your private ride and arrival plan.",
+    "Red Rocks Amphitheatre weather guide for 2027 concerts. Typical temps, wind, rain risk, altitude effects, and how weather can affect your private ride and arrival plan.",
   alternates: { canonical: `${SITE}/red-rocks/weather` },
 };
 
@@ -23,14 +24,25 @@ export default async function RedRocksWeatherPage({
     searchParams: sp,
   });
 
+  const articleJsonLd = buildGuideArticleJsonLd({
+    title: "Red Rocks Weather & Concert Night Forecast 2027",
+    description:
+      "Red Rocks Amphitheatre weather guide for 2027 concerts: typical seasonal temperatures, wind, rain risk, altitude effects, and private ride arrival planning.",
+    path: "/red-rocks/weather",
+  });
+
   return (
     <main className="comic-page pt-24 pb-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <section className="comic-wrap max-w-4xl mx-auto">
         <div className="comic-hero text-center">
           <div className="comic-kicker">Red Rocks Planning Guide</div>
-          <h1 className="comic-title">Red Rocks Weather & Concert Night Forecast 2026</h1>
+          <h1 className="comic-title">Red Rocks Weather & Concert Night Forecast 2027</h1>
           <p className="comic-copy text-xl mt-4">
-            High altitude plus an open-air venue means weather plays a big role. Here is what to expect for 2026 shows,
+            High altitude plus an open-air venue means weather plays a big role. Here is what to expect for 2027 shows,
             how it affects arrival and parking, and why having your private ride arranged before show night can remove one more variable.
           </p>
           <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 mt-8">

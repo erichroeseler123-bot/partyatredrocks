@@ -5,6 +5,7 @@ import { GuideVisualHero } from "@/components/guide/GuideVisualHero";
 import { guideVisuals } from "@/lib/guideVisuals";
 import { curatedImages } from "@/lib/curatedImages";
 import { pageVisuals } from "@/lib/pageVisuals";
+import { buildGuideArticleJsonLd } from "@/lib/seo/articleJsonLd";
 
 const COMPARE_VISUALS = [
   {
@@ -71,9 +72,17 @@ export default function ShuttleComparison() {
     },
   };
 
+  const articleJsonLd = buildGuideArticleJsonLd({
+    title: pageVisuals.compare.title,
+    description: pageVisuals.compare.description,
+    path: "/guide/compare",
+    image: curatedImages.compareHero,
+  });
+
   return (
     <main className="min-h-screen bg-surface px-6 py-20 text-white">
       <div className="mx-auto max-w-5xl">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(comparisonSchema) }} />
 
         <GuideVisualHero

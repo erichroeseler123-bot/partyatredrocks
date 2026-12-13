@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://www.partyatredrocks.com/red-rocks-live" },
-  title: "Red Rocks Live Planning Intelligence | Party at Red Rocks",
+  title: "Red Rocks Live Planning Intelligence",
   description: "Live Red Rocks event and weather planning intelligence for private transportation planning.",
   robots: {
     index: false,
