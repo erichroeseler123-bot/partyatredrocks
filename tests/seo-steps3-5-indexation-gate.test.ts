@@ -108,7 +108,7 @@ test("3. Future Red Rocks show gate enforces all 7 criteria and Historical Red R
     fs.readFileSync(path.join(ROOT, "data/snapshots/events/all-2027.json"), "utf8")
   );
   const events2027 = Array.isArray(ev2027Raw.events) ? ev2027Raw.events : ev2027Raw;
-  assert.equal(events2027.length, 43);
+  assert.equal(events2027.length, 75);
 
   for (const ev of events2027) {
     const res = evaluateFutureRedRocksShowGate({

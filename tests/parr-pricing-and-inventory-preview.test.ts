@@ -1161,7 +1161,7 @@ test("Section J #16 & #17: historical 2026 facts/orders ($399/$599), 35 protecte
   assert.match(bookingPageSrc, /\/book\/red-rocks-amphitheatre\/private\/van/);
   assert.doesNotMatch(bookingPageSrc, /catalog\/541037/);
 
-  // Test #17: 35 protected URLs, 102 curated sitemap URLs (117 minus 15 pruned duplicate/off-topic entities), canonical Show ID reuse, and Rezdy IDs
+  // Test #17: 35 protected URLs, 134 curated sitemap URLs (102 + 32 newly verified 2027 shows), canonical Show ID reuse, and Rezdy IDs
   const protectedPaths = Object.keys(MANUAL_REVIEW_PROTECTED_URLS);
   assert.equal(protectedPaths.length, 35);
   for (const urlPath of protectedPaths) {
@@ -1172,7 +1172,7 @@ test("Section J #16 & #17: historical 2026 facts/orders ($399/$599), 35 protecte
   const sitemapRes = await getSitemapXml();
   const sitemapXml = await sitemapRes.text();
   const locCount = (sitemapXml.match(/<loc>/g) || []).length;
-  assert.equal(locCount, 102, "Sitemap URL count must remain 102 after pruning 15 duplicate/off-topic entity slugs");
+  assert.equal(locCount, 134, "Sitemap URL count must remain 134 with 75 verified 2027 Red Rocks shows");
 
   const retired410 = middleware(new NextRequest("https://www.partyatredrocks.com/book/1stbank-center"));
   assert.equal(retired410.status, 410);
@@ -1627,7 +1627,7 @@ test("Hardening H3: Incomplete or ambiguous Rezdy reconciliation keeps dates blo
   };
 
   const audit = await runParr2027SessionAndReconciliationAudit({ fetchImpl: auditFetch });
-  assert.equal(audit.summary.totalUnique2027ServiceDates, 43);
+  assert.equal(audit.summary.totalUnique2027ServiceDates, 74);
   const d0325 = audit.matrix.find((r) => r.dateKey === "2027-03-25");
   const d0326 = audit.matrix.find((r) => r.dateKey === "2027-03-26");
   const d0327 = audit.matrix.find((r) => r.dateKey === "2027-03-27");
