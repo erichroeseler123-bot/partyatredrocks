@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, CalendarDays, Clock3, PhoneCall } from "lucide-react";
+import { ParrShowBookingSelector } from "@/components/booking/ParrShowBookingSelector";
+import {
+  buildCanonicalRedRocksBookingCatalog,
+  getCurrentDenverDateKey,
+} from "@/lib/shows/redRocksBookingCatalog";
 import {
   getDenverDateKey,
   getEventsCatalog,
@@ -133,8 +138,11 @@ export default async function SchedulePage() {
     });
   }
 
+  const todayDateKey = getCurrentDenverDateKey();
+  const bookingCatalog = buildCanonicalRedRocksBookingCatalog(todayDateKey);
+
   const events = Array.from(mergedByKey.values())
-    .filter((event) => event.dateKey >= "2026-03-01")
+    .filter((event) => event.dateKey >= denverToday)
     .sort((a, b) => {
       if (a.dateKey !== b.dateKey) return a.dateKey.localeCompare(b.dateKey);
       return a.name.localeCompare(b.name);
@@ -166,12 +174,13 @@ export default async function SchedulePage() {
       const support = event.artistNames.slice(1).join(", ") || null;
       const showHref = event.showId ? `/shows/${event.showId}` : "https://www.redrocksonline.com/events/";
       const shuttleHref = buildBookingHref({
-        target: "private",
+        target: "private-option",
         venue: "red-rocks-amphitheatre",
+        option: "suv",
         overrides: {
           artist: event.artistNames[0] || event.name,
           date: event.dateKey,
-          ...(event.showId ? { event: event.showId } : {}),
+          ...(event.showId ? { show: event.showId, event: event.showId } : {}),
         },
       });
       const primaryArtist = event.artistNames[0] || event.name;
@@ -262,10 +271,19 @@ export default async function SchedulePage() {
           </div>
         </section>
 
-        <div className="brand-card mt-10 rounded-[26px] p-5 sm:p-6">
+        <div className="mt-6">
+          <ParrShowBookingSelector
+            catalog={bookingCatalog}
+            todayDateKey={todayDateKey}
+            entrySurface="/schedule"
+            mode="navigate"
+          />
+        </div>
+
+        <div className="brand-card mt-8 rounded-[26px] p-5 sm:p-6">
           <div className="text-[11px] font-black uppercase tracking-[0.2em] text-[var(--brand-orange)]">Schedule Summary</div>
           <p className="mt-2 text-sm leading-6 text-white/82 sm:text-[15px]">
-            Showing <span className="font-black text-white">{events.length}</span> Red Rocks concerts from March 2026 forward.
+            Showing <span className="font-black text-white">{events.length}</span> upcoming verified Red Rocks concerts.
           </p>
           <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-black uppercase tracking-[0.16em] text-white/78">
             <div className="rounded-full border border-white/16 bg-white/6 px-4 py-2">{SUBURBAN_ALL_IN_TOTAL_LABEL} Total Private Suburban ({SUBURBAN_ITEMIZED_LABEL})</div>

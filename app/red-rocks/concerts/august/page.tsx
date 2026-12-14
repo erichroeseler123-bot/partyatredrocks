@@ -118,6 +118,7 @@ export default async function RedRocksConcertsAugustPage({
                         venue: "red-rocks-amphitheatre",
                         searchParams: sp,
                         overrides: {
+                          show: event.id,
                           event: event.id,
                           date: event.dateKey,
                           artist: event.artistNames[0] ?? event.name,

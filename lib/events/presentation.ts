@@ -72,6 +72,7 @@ export function toDisplayEvent(
       target: "private",
       venue: "red-rocks-amphitheatre",
       overrides: {
+        show: event.id,
         event: event.name,
         date: event.dateKey,
         artist: event.artistNames[0] ?? event.name,

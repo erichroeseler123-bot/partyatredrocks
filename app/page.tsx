@@ -87,7 +87,7 @@ export default async function HomePage() {
             : `${nextRedRocksEvent.name} kicks off ${nextRedRocksEventDate}. Reserve your group vehicle early.`,
         imageSrc: nextRedRocksEventImage || curatedImages.redRocksVenueThumb,
         imageAlt: `${nextRedRocksEvent.name} at Red Rocks Amphitheatre`,
-        bookingHref: `/book/red-rocks-amphitheatre/private?date=${encodeURIComponent(nextRedRocksEvent.dateKey)}&artist=${encodeURIComponent(nextRedRocksEvent.name)}`,
+        bookingHref: `/book/red-rocks-amphitheatre/private/suv?show=${encodeURIComponent(nextRedRocksEvent.id)}&date=${encodeURIComponent(nextRedRocksEvent.dateKey)}&artist=${encodeURIComponent(nextRedRocksEvent.name)}`,
       }
     : null;
 
@@ -100,8 +100,8 @@ export default async function HomePage() {
     dateLabel: formatDenverEventDate(event.dateKey),
     supportLabel: event.artistNames.slice(1).join(", ") || null,
     sourceUrl: event.sourceUrl ?? null,
-    suvBookingHref: `/book/red-rocks-amphitheatre/private/suv?date=${encodeURIComponent(event.dateKey)}&artist=${encodeURIComponent(event.name)}`,
-    vanBookingHref: `/book/red-rocks-amphitheatre/private/van?date=${encodeURIComponent(event.dateKey)}&artist=${encodeURIComponent(event.name)}`,
+    suvBookingHref: `/book/red-rocks-amphitheatre/private/suv?show=${encodeURIComponent(event.id)}&date=${encodeURIComponent(event.dateKey)}&artist=${encodeURIComponent(event.name)}`,
+    vanBookingHref: `/book/red-rocks-amphitheatre/private/van?show=${encodeURIComponent(event.id)}&date=${encodeURIComponent(event.dateKey)}&artist=${encodeURIComponent(event.name)}`,
   }));
 
   const webSiteJsonLd = {

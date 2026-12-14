@@ -93,7 +93,8 @@ export default function WeekClient({
           title="Red Rocks Lineup"
           description={`Already have tickets? Find your show, then reserve one private vehicle for the whole night. Private Suburban is ${SUBURBAN_ALL_IN_TOTAL_LABEL} total (${SUBURBAN_ITEMIZED_LABEL}); larger groups can upgrade to a private van (${VAN_ALL_IN_TOTAL_LABEL} total: ${VAN_ITEMIZED_LABEL}). ${PARR_COMPLETE_TOTAL_DISCLOSURE}`}
           actions={[
-            { href: "/red-rocks/shuttle", label: "See Private Ride Options" },
+            { href: "/red-rocks/concerts", label: "2027 Full Concert Schedule" },
+            { href: "/book/red-rocks-amphitheatre/private/suv", label: "Unified Private Checkout", variant: "secondary" },
             { href: "/guide", label: "Guides", variant: "secondary" },
           ]}
           footer={<MusicWave bars={24} />}

@@ -10,6 +10,7 @@ import {
 import { getMultiYearMediaIndex } from "@/lib/media/getMediaIndex";
 import { VENUE_LEDGER_BY_SLUG } from "@/lib/venues/ledgerRegistry";
 import { curatedImages } from "@/lib/curatedImages";
+import { buildBookingHref } from "@/lib/parrHandoff";
 
 export const revalidate = 3600;
 
@@ -81,7 +82,9 @@ export default async function CalendarPage({ searchParams }: Props) {
       ]),
   );
   const months = Object.keys(byMonth).sort();
-  const activeMonth = monthFilter && byMonth[monthFilter] ? monthFilter : months[0] || "";
+  const currentMonthKey = denverToday.slice(0, 7);
+  const firstUpcomingMonth = months.find((m) => m >= currentMonthKey) || months[0] || "";
+  const activeMonth = monthFilter && byMonth[monthFilter] ? monthFilter : firstUpcomingMonth;
 
   const eventsForMonth = (byMonth[activeMonth] || [])
     .map((id) => eventById.get(id))
@@ -90,7 +93,8 @@ export default async function CalendarPage({ searchParams }: Props) {
     .filter((ev) => (artistFilter ? ev.artists.includes(artistFilter) : true));
 
   const dayKeys = Array.from(new Set(eventsForMonth.map((ev) => ev.dateKey))).sort();
-  const activeDay = dayFilter && byDate[dayFilter] ? dayFilter : dayKeys[0] || "";
+  const firstUpcomingDay = dayKeys.find((d) => d >= denverToday) || dayKeys[0] || "";
+  const activeDay = dayFilter && byDate[dayFilter] ? dayFilter : firstUpcomingDay;
   const eventsForDay = eventsForMonth.filter((ev) => (activeDay ? ev.dateKey === activeDay : true));
 
   function imageForEvent(event: NonNullable<(typeof eventsForDay)[number]>) {
@@ -122,7 +126,15 @@ export default async function CalendarPage({ searchParams }: Props) {
         <div className="comic-hero">
           <div className="comic-kicker">Calendar</div>
           <h1 className="comic-title">2026–2027 Concert Calendar</h1>
-          <p className="comic-copy">Built from snapshot indexes (`byMonth`, `byDate`) with venue and artist filters.</p>
+          <p className="comic-copy">Built from verified concert catalog indexes with venue and artist filters. Looking for Red Rocks private rides?</p>
+          <div style={{ marginTop: 12, display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <Link className="comic-btn comic-btn-primary" href="/red-rocks/concerts">
+              2027 Red Rocks Concert Schedule →
+            </Link>
+            <Link className="comic-btn comic-btn-secondary" href="/book/red-rocks-amphitheatre/private/suv">
+              Unified Private Checkout
+            </Link>
+          </div>
         </div>
 
         <section className="comic-panel" style={{ marginTop: 14 }}>
@@ -210,9 +222,38 @@ export default async function CalendarPage({ searchParams }: Props) {
                       Band
                     </Link>
                   ) : null}
-                  <Link className="comic-btn comic-btn-primary" href={`/find?date=${encodeURIComponent(event.dateKey)}&qty=2`}>
-                    Ride
-                  </Link>
+                  {event.dateKey >= denverToday ? (
+                    <Link
+                      className="comic-btn comic-btn-primary"
+                      href={
+                        event.venueId === "red-rocks-amphitheatre"
+                          ? buildBookingHref({
+                              target: "private-option",
+                              venue: "red-rocks-amphitheatre",
+                              option: "suv",
+                              overrides: {
+                                show: event.id,
+                                date: event.dateKey,
+                                artist: event.artistNames[0] || event.name,
+                              },
+                            })
+                          : buildBookingHref({
+                              target: "book",
+                              venue: event.venueId,
+                              overrides: {
+                                date: event.dateKey,
+                                artist: event.artistNames[0] || event.name,
+                              },
+                            })
+                      }
+                    >
+                      Book Private Ride
+                    </Link>
+                  ) : (
+                    <Link className="comic-btn comic-btn-secondary" href={`/shows/${encodeURIComponent(event.id)}`}>
+                      Completed Show
+                    </Link>
+                  )}
                 </div>
               </article>
               );

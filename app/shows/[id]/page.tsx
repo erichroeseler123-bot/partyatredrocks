@@ -146,15 +146,30 @@ function sanitizeMediaLocalAsset(candidate?: string | null): string | null {
   return candidate;
 }
 
-function futureBookingPathForEvent(e: ShowEvent): string {
+function futureBookingPathForEvent(e: ShowEvent, option?: "suv" | "van"): string {
   const venueSlug = e.venue?.siteSlug;
   if (!venueSlug) return "/book/red-rocks-amphitheatre/private";
   const cleanArtists = cleanPerformerNames(e.performers);
+
+  if (isRedRocksSlug(venueSlug) && option) {
+    return buildBookingHref({
+      target: "private-option",
+      venue: venueSlug,
+      option,
+      overrides: {
+        show: e.id,
+        date: e.dateKey,
+        event: e.id,
+        artist: cleanArtists[0] ?? e.title,
+      },
+    });
+  }
 
   return buildBookingHref({
     target: isRedRocksSlug(venueSlug) ? "private" : "book",
     venue: venueSlug,
     overrides: {
+      show: e.id,
       date: e.dateKey,
       event: e.id,
       artist: cleanArtists[0] ?? e.title,
@@ -720,6 +735,8 @@ export default async function ShowPage({ params }: Props) {
 
   // Never emit old-date booking links for completed past concerts!
   const futureRideHref = !isPastShow ? futureBookingPathForEvent(e) : "/book/red-rocks-amphitheatre/private";
+  const futureSuvHref = !isPastShow && isRedRocksVenue ? futureBookingPathForEvent(e, "suv") : futureRideHref;
+  const futureVanHref = !isPastShow && isRedRocksVenue ? futureBookingPathForEvent(e, "van") : futureRideHref;
   const servedVenueSummary = getParrVenueServiceSummary(venueSlug);
 
   const jsonLdNodes = isPastShow
@@ -829,14 +846,29 @@ export default async function ShowPage({ params }: Props) {
               ) : (
                 <>
                   {isParrServedVenue(venueSlug) ? (
-                    <Link
-                      href={futureRideHref}
-                      className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#ff6b3d] px-7 text-xs font-black uppercase tracking-[0.14em] text-white no-underline shadow-[0_12px_30px_rgba(255,107,61,0.3)] transition hover:bg-[#ff7f56]"
-                    >
-                      {isRedRocksVenue
-                        ? `Book Private Ride (${PARR_2027_OPTION_B_PRICING_AUTHORITY.suv.allInTotalFormatted} / ${PARR_2027_OPTION_B_PRICING_AUTHORITY.van.allInTotalFormatted} Total)`
-                        : "Request Private Venue Charter"}
-                    </Link>
+                    isRedRocksVenue ? (
+                      <>
+                        <Link
+                          href={futureSuvHref}
+                          className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#ff6b3d] px-6 text-xs font-black uppercase tracking-[0.14em] text-white no-underline shadow-[0_12px_30px_rgba(255,107,61,0.3)] transition hover:bg-[#ff7f56]"
+                        >
+                          Book Suburban ({PARR_2027_OPTION_B_PRICING_AUTHORITY.suv.allInTotalFormatted} Total)
+                        </Link>
+                        <Link
+                          href={futureVanHref}
+                          className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#ffb07c]/45 bg-[#ffb07c]/14 px-6 text-xs font-black uppercase tracking-[0.14em] text-[#ffb07c] no-underline transition hover:bg-[#ffb07c]/24"
+                        >
+                          Book Van ({PARR_2027_OPTION_B_PRICING_AUTHORITY.van.allInTotalFormatted} Total)
+                        </Link>
+                      </>
+                    ) : (
+                      <Link
+                        href={futureRideHref}
+                        className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#ff6b3d] px-7 text-xs font-black uppercase tracking-[0.14em] text-white no-underline shadow-[0_12px_30px_rgba(255,107,61,0.3)] transition hover:bg-[#ff7f56]"
+                      >
+                        Request Private Venue Charter
+                      </Link>
+                    )
                   ) : null}
                   <Link
                     href="/red-rocks/concerts"
@@ -879,7 +911,7 @@ export default async function ShowPage({ params }: Props) {
                 ) : updatedAt ? (
                   <time dateTime={updatedAt}>{updatedAt.slice(0, 10)}</time>
                 ) : (
-                  "2026-11-11"
+                  "2026-12-13"
                 )}
               </span>
             </div>
@@ -993,9 +1025,10 @@ export default async function ShowPage({ params }: Props) {
                   {isRedRocksSlug(ev.venueId) ? (
                     <Link
                       href={buildBookingHref({
-                        target: "private",
+                        target: "private-option",
                         venue: "red-rocks-amphitheatre",
-                        overrides: { event: ev.id, date: ev.dateKey, artist: ev.artistNames[0] ?? ev.name },
+                        option: "suv",
+                        overrides: { show: ev.id, event: ev.id, date: ev.dateKey, artist: ev.artistNames[0] ?? ev.name },
                       })}
                       className="comic-btn comic-btn-primary"
                     >
@@ -1188,7 +1221,7 @@ export default async function ShowPage({ params }: Props) {
           </p>
           <div className="mt-4">
             <Link
-              href={isPastShow ? "/book/red-rocks-amphitheatre/private" : futureRideHref}
+              href={isPastShow ? "/book/red-rocks-amphitheatre/private" : futureSuvHref}
               className="inline-flex items-center justify-center rounded-full bg-[var(--brand-cyan)] px-6 py-3 text-[12px] font-black uppercase tracking-[0.18em] text-[var(--brand-accent-text)] transition hover:bg-[var(--brand-cyan-hover)]"
             >
               {isPastShow
@@ -1217,9 +1250,10 @@ export default async function ShowPage({ params }: Props) {
                   </Link>
                   <Link
                     href={buildBookingHref({
-                      target: "private",
+                      target: "private-option",
                       venue: "red-rocks-amphitheatre",
-                      overrides: { event: event.id, date: event.dateKey, artist: event.artistNames[0] ?? event.name },
+                      option: "suv",
+                      overrides: { show: event.id, event: event.id, date: event.dateKey, artist: event.artistNames[0] ?? event.name },
                     })}
                     className="comic-btn comic-btn-primary"
                   >

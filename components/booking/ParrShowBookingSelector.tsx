@@ -27,7 +27,7 @@ export type SelectedBookingContext = {
 type Props = {
   catalog: CanonicalRedRocksBookingShow[];
   todayDateKey: string;
-  entrySurface: "/" | "/book/red-rocks-amphitheatre/private" | "/quick-red-rocks" | "checkout";
+  entrySurface: "/" | "/book/red-rocks-amphitheatre/private" | "/quick-red-rocks" | "/red-rocks/concerts" | "/schedule" | "checkout";
   mode?: "navigate" | "inline";
   initialShowId?: string | null;
   initialDateKey?: string | null;

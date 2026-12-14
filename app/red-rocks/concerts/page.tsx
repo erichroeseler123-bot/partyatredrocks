@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CalendarDays, CheckCircle2, ExternalLink } from "lucide-react";
+import { ParrShowBookingSelector } from "@/components/booking/ParrShowBookingSelector";
+import {
+  buildCanonicalRedRocksBookingCatalog,
+  getCurrentDenverDateKey,
+} from "@/lib/shows/redRocksBookingCatalog";
 import {
   getDenverDateKey,
   getUpcomingEventsCatalog,
@@ -82,6 +87,16 @@ function formatShortMonth(dateKey: string): string {
   return dt.toLocaleDateString("en-US", { month: "short", year: "2-digit" });
 }
 
+function formatVerifiedDate(isoDate: string, style: "short" | "long"): string {
+  const dt = new Date(`${isoDate}T12:00:00`);
+  if (!Number.isFinite(dt.getTime())) return isoDate;
+  return dt.toLocaleDateString("en-US", {
+    month: style,
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
 const SUMMER_MONTH_GUIDES = [
   { label: "June Guide", href: "/red-rocks/concerts/june" },
   { label: "July Guide", href: "/red-rocks/concerts/july" },
@@ -105,6 +120,25 @@ export default async function RedRocksConcertsPage({
     venueId: "red-rocks-amphitheatre",
     limit: 200,
   });
+
+  const todayDateKey = getCurrentDenverDateKey();
+  const bookingCatalog = buildCanonicalRedRocksBookingCatalog(todayDateKey);
+  const latestVerifiedIso =
+    upcoming
+      .map((ev) => (ev as typeof ev & { verifiedAt?: string | null }).verifiedAt || "")
+      .filter((v) => /^\d{4}-\d{2}-\d{2}$/.test(v))
+      .sort()
+      .at(-1) || "2026-12-13";
+  const verifiedShortLabel = formatVerifiedDate(latestVerifiedIso, "short");
+  const verifiedLongLabel = formatVerifiedDate(latestVerifiedIso, "long");
+
+  const preservedQueryParams: Record<string, string> = {};
+  for (const [k, v] of Object.entries(sp)) {
+    const first = Array.isArray(v) ? v[0] : v;
+    if (first && !["show", "date", "artist", "event", "partySize"].includes(k)) {
+      preservedQueryParams[k] = first;
+    }
+  }
 
   const groupedByMonth = upcoming.reduce<
     Array<{ monthLabel: string; shortLabel: string; anchorId: string; shows: typeof upcoming }>
@@ -224,7 +258,7 @@ export default async function RedRocksConcertsPage({
               </span>
               <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-emerald-200/90 sm:rounded-full sm:border sm:border-emerald-400/30 sm:bg-emerald-500/10 sm:px-3 sm:py-1 sm:text-[11px]">
                 <CheckCircle2 className="h-3 w-3 shrink-0 text-emerald-300" />
-                <span>redrocksonline.com · Verified Nov 11, 2026</span>
+                <span>redrocksonline.com · Verified {verifiedShortLabel}</span>
               </span>
             </div>
 
@@ -287,6 +321,19 @@ export default async function RedRocksConcertsPage({
           </div>
         </section>
 
+        <section
+          aria-label="Search concerts and check live vehicle availability"
+          className="mt-5 sm:mt-6"
+        >
+          <ParrShowBookingSelector
+            catalog={bookingCatalog}
+            todayDateKey={todayDateKey}
+            entrySurface="/red-rocks/concerts"
+            mode="navigate"
+            preservedQueryParams={preservedQueryParams}
+          />
+        </section>
+
         <div className="mt-5 space-y-8 sm:mt-8 sm:space-y-10">
           {groupedByMonth.map((group) => (
             <section key={group.anchorId} id={group.anchorId} className="scroll-mt-20">
@@ -304,10 +351,12 @@ export default async function RedRocksConcertsPage({
                   const headliner = event.artistNames[0] || event.name;
                   const supportActs = event.artistNames.slice(1);
                   const bookShowHref = buildBookingHref({
-                    target: "private",
+                    target: "private-option",
                     venue: "red-rocks-amphitheatre",
+                    option: "suv",
                     searchParams: sp,
                     overrides: {
+                      show: event.id,
                       event: event.name,
                       date: event.dateKey,
                       artist: headliner,
@@ -412,7 +461,7 @@ export default async function RedRocksConcertsPage({
               >
                 redrocksonline.com/events <ExternalLink className="h-3 w-3" />
               </a>{" "}
-              (last snapshot verification: November 11, 2026). Looking for past dates? View the{" "}
+              (last snapshot verification: {verifiedLongLabel}). Looking for past dates? View the{" "}
               <Link href="/2026/red-rocks-concerts" className="text-white/80 underline">
                 2026 Red Rocks Concert Archive
               </Link>

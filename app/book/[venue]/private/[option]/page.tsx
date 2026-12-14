@@ -270,7 +270,7 @@ export default async function PrivateOptionPage({
 
         <DccReturnBanner searchParams={sp} />
 
-        {!isPastShowRequest && (artist || dateLabel || pickup) ? (
+        {!isPastShowRequest && !isNativeCheckout && (artist || dateLabel || pickup) ? (
           <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-400/35 bg-emerald-500/12 p-4 sm:p-5">
             <div>
               <div className="text-[11px] font-black uppercase tracking-[0.2em] text-emerald-200">
@@ -380,7 +380,10 @@ export default async function PrivateOptionPage({
                   maxPartySize={nativeCfg.maxPartySize}
                   initialDate={dateRaw}
                   initialArtist={artist}
+                  initialShowId={showIdParam}
                   initialPartySize={partySizeParam}
+                  catalog={bookingCatalog}
+                  todayDateKey={todayDateKey}
                   rezdyPublishableKey={getSafeRezdyStripePublishableKey()}
                   fallbackEmbedProps={{
                     page: sourcePath,

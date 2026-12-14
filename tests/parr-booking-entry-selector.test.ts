@@ -109,3 +109,40 @@ test("5. Selector component enforces exact labels, accessible combobox, Change s
   const xml = await sitemapRes.text();
   assert.doesNotMatch(xml, /\?q=|\?search=|\?artist=|\?date=/, "Sitemap must not contain search or filter query URLs");
 });
+
+test("6. Unified concert-aware checkout & schedule organism links share canonical show context with zero legacy /find hops", () => {
+  const checkoutSrc = fs.readFileSync(
+    path.join(process.cwd(), "components/booking/rezdy/ParrNativeRezdyCheckout.tsx"),
+    "utf8"
+  );
+  assert.match(checkoutSrc, /checkout-concert-selector/);
+  assert.match(checkoutSrc, /checkout-matched-concert/);
+  assert.match(checkoutSrc, /checkout-vehicle-switcher/);
+  assert.match(checkoutSrc, /checkout-past-date-banner/);
+  assert.match(checkoutSrc, /resolveRedRocksDateSelection/);
+  assert.match(checkoutSrc, /searchRedRocksShows/);
+  assert.match(checkoutSrc, /showId:\s*activeShow\?\.id/);
+
+  const checkoutPageSrc = fs.readFileSync(
+    path.join(process.cwd(), "app/book/[venue]/private/[option]/page.tsx"),
+    "utf8"
+  );
+  assert.match(checkoutPageSrc, /catalog=\{bookingCatalog\}/);
+  assert.match(checkoutPageSrc, /initialShowId=\{showIdParam\}/);
+
+  const concertsPageSrc = fs.readFileSync(
+    path.join(process.cwd(), "app/red-rocks/concerts/page.tsx"),
+    "utf8"
+  );
+  assert.match(concertsPageSrc, /ParrShowBookingSelector/);
+  assert.doesNotMatch(concertsPageSrc, /Verified Nov 11, 2026/);
+  assert.doesNotMatch(concertsPageSrc, /November 11, 2026/);
+  assert.match(concertsPageSrc, /show:\s*event\.id/);
+
+  const calendarSrc = fs.readFileSync(path.join(process.cwd(), "app/calendar/page.tsx"), "utf8");
+  assert.doesNotMatch(calendarSrc, /\/find\?date=/);
+
+  const monthSrc = fs.readFileSync(path.join(process.cwd(), "app/month/red-rocks/page.tsx"), "utf8");
+  assert.doesNotMatch(monthSrc, /getEventsCatalog\(2026/);
+  assert.doesNotMatch(monthSrc, /href="\/find"/);
+});
