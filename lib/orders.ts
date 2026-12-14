@@ -7,6 +7,7 @@ import { randomUUID } from "node:crypto";
 import { blobReadText, blobWriteText } from "@/lib/blobJson";
 import { decryptVaultText, encryptVaultText, vaultBlobPath } from "@/lib/blobVault";
 import { appendBookingLedgerRow } from "@/lib/bookingLedger";
+import { timingSafeSecretEqual } from "@/lib/internalApiAuth";
 import {
   assignPrivateInventory,
   type FleetOwner,
@@ -1221,7 +1222,6 @@ function lookupCandidates(order: InternalOrderRow) {
     order.internalOrderId,
     order.bookingToken,
     order.rezdyBookingReference,
-    order.sessionKey,
     typeof order.booking?.orderNumber === "string" ? order.booking.orderNumber : null,
     typeof order.booking?.resellerReference === "string" ? order.booking.resellerReference : null,
     typeof order.rezdyBookingPayload?.resellerReference === "string"
@@ -1232,6 +1232,40 @@ function lookupCandidates(order: InternalOrderRow) {
     typeof order.payment?.squarePaymentId === "string" ? order.payment.squarePaymentId : null,
     typeof order.payment?.paymentLinkId === "string" ? order.payment.paymentLinkId : null,
   ].filter((value): value is string => Boolean(value && value.trim()));
+}
+
+/**
+ * Strict lookup for unauthenticated public token-gated routes (`/booking/[token]`,
+ * `/pay-balance/[token]`, `/api/booking/[token]/notes`, `/api/pay-balance`).
+ * Never resolves orders by predictable `sessionKey` (show dates) or external booking references.
+ */
+export async function getInternalOrderByPublicToken(
+  token: string
+): Promise<InternalOrderRow | null> {
+  const clean = typeof token === "string" ? token.trim() : "";
+  if (!clean) return null;
+
+  const byToken = await getInternalOrderByBookingToken(clean);
+  if (
+    byToken &&
+    typeof byToken.bookingToken === "string" &&
+    byToken.bookingToken.trim().length > 0 &&
+    timingSafeSecretEqual(clean, byToken.bookingToken.trim())
+  ) {
+    return byToken;
+  }
+
+  // Legacy fallback only for historical rows that predate `bookingToken` generation.
+  const byId = await getInternalOrderById(clean);
+  if (
+    byId &&
+    (!byId.bookingToken || !byId.bookingToken.trim()) &&
+    timingSafeSecretEqual(clean, byId.internalOrderId.trim())
+  ) {
+    return byId;
+  }
+
+  return null;
 }
 
 export async function upsertRezdyNativeOrderMirror(input: {

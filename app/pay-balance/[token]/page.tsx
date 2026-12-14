@@ -1,5 +1,5 @@
 import BrandMark from "@/components/BrandMark";
-import { getInternalOrderByAnyReference } from "@/lib/orders";
+import { getInternalOrderByPublicToken } from "@/lib/orders";
 import { PARR_PUBLIC_FACTS } from "@/lib/publicOperatorFacts";
 import { squareApplicationId, squareLocationId, squareWebSdkUrl } from "@/lib/square";
 import PayBalanceForm from "./PayBalanceForm";
@@ -38,7 +38,7 @@ function customerName(customer: Record<string, unknown> | null | undefined) {
     .join(" ") || readString(customer?.name) || readString(customer?.email) || "Guest";
 }
 
-function serviceDate(order: Awaited<ReturnType<typeof getInternalOrderByAnyReference>>) {
+function serviceDate(order: Awaited<ReturnType<typeof getInternalOrderByPublicToken>>) {
   if (!order) return null;
   return (
     readString(order.rezdyBookingPayload?.dateKey) ||
@@ -54,7 +54,7 @@ export default async function PayBalancePage({
   params: Promise<{ token: string }>;
 }) {
   const { token } = await params;
-  const order = await getInternalOrderByAnyReference(token);
+  const order = await getInternalOrderByPublicToken(token);
 
   if (!order) {
     return (

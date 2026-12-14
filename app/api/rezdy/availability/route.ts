@@ -8,6 +8,7 @@ import {
 import {
   getParrRezdyAvailabilityForDate,
   isParrNativeApiEnabled,
+  isPreviewOrDevEnvironment,
   type ParrNativeVehicleSlug,
 } from "@/lib/rezdy/parrNativeRezdyService";
 
@@ -40,8 +41,12 @@ export async function GET(request: Request) {
         getPublicVehicleAvailability({ dateKey: date, vehicleSlug: "suv", showId }),
         getPublicVehicleAvailability({ dateKey: date, vehicleSlug: "van", showId }),
       ]);
-      const forceSuv = qaSoldOutParam === "suv" || qaSoldOutParam === "both" || qaSoldOutParam === "1";
-      const forceVan = qaSoldOutParam === "van" || qaSoldOutParam === "both";
+      const allowQaOverrides = isPreviewOrDevEnvironment();
+      const forceSuv =
+        allowQaOverrides &&
+        (qaSoldOutParam === "suv" || qaSoldOutParam === "both" || qaSoldOutParam === "1");
+      const forceVan =
+        allowQaOverrides && (qaSoldOutParam === "van" || qaSoldOutParam === "both");
 
       return NextResponse.json(
         {

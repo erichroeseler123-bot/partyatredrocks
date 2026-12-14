@@ -60,6 +60,14 @@ export function isParrSecretBearerAuthorized(request: Request): boolean {
   return timingSafeSecretEqual(bearerToken, parrSecret);
 }
 
+export function isCronSecretBearerAuthorized(request: Request): boolean {
+  const cronSecret = process.env.CRON_SECRET?.trim() || "";
+  if (!cronSecret) return false;
+  const bearerToken = parseBearerToken(request.headers.get("authorization"));
+  if (!bearerToken) return false;
+  return timingSafeSecretEqual(bearerToken, cronSecret);
+}
+
 export function isInternalOrdersRequestAuthorized(request: Request): boolean {
   if (isParrSecretBearerAuthorized(request)) {
     return true;

@@ -3,9 +3,13 @@ import { NextResponse } from "next/server";
 import { ALL_VENUES, FEATURED_VENUES } from "@/lib/venues/registry";
 import { resolveSeatGeekVenue, seatgeekEventsByVenueId } from "@/lib/seatgeek";
 import { blobWriteJson } from "@/lib/blobJson";
+import { isCronSecretBearerAuthorized } from "@/lib/internalApiAuth";
 import { SCENES } from "@/data/scenes";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const NO_STORE_HEADERS = { "Cache-Control": "no-store, max-age=0" } as const;
 
 function norm(s?: string) {
   return (s ?? "").toLowerCase().trim();
@@ -110,16 +114,17 @@ async function mapLimit<T, R>(items: T[], limit: number, fn: (t: T) => Promise<R
 }
 
 export async function GET(req: Request) {
+  if (!isCronSecretBearerAuthorized(req)) {
+    return NextResponse.json(
+      { ok: false, error: "Unauthorized" },
+      { status: 401, headers: NO_STORE_HEADERS }
+    );
+  }
+
   const u = new URL(req.url);
   const dry = u.searchParams.get("dry") === "1";
   const debug = u.searchParams.get("debug") === "1";
   const onlyVenue = u.searchParams.get("venue"); // e.g. "mission-ballroom"
-
-  // Optional protection
-  const secret = u.searchParams.get("secret");
-  if (process.env.CRON_SECRET && secret !== process.env.CRON_SECRET) {
-    return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
-  }
 
   const now = new Date();
 

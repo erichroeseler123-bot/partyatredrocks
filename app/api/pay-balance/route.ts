@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { buildSquarePaymentIdempotencyKey } from "@/lib/blobVault";
 import {
   appendInternalOrderEvent,
-  getInternalOrderByAnyReference,
+  getInternalOrderByPublicToken,
   getInternalOrderById,
   updateInternalOrderPaymentById,
 } from "@/lib/orders";
@@ -47,7 +47,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Missing payment details" }, { status: 400 });
   }
 
-  const order = await getInternalOrderByAnyReference(token);
+  const order = await getInternalOrderByPublicToken(token);
   if (!order) {
     return NextResponse.json({ error: "Order not found" }, { status: 404 });
   }

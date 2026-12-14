@@ -16,7 +16,7 @@ import {
   resolveBookingShowContext,
   type BookingShowContext,
 } from '@/lib/bookingContext';
-import { getInternalOrderByAnyReference } from '@/lib/orders';
+import { getInternalOrderByPublicToken } from '@/lib/orders';
 import { getPickupLocationDetails } from '@/lib/pickupLocations';
 import { PARR_PUBLIC_FACTS } from '@/lib/publicOperatorFacts';
 import { SUBURBAN_ALL_IN_TOTAL_LABEL } from '@/lib/rideCatalog';
@@ -174,7 +174,7 @@ export default async function PublicBookingPage(
   const { token } = await params;
   const resolvedSearchParams = await searchParams;
   const isGuestView = resolvedSearchParams?.view === 'guest';
-  const order = await getInternalOrderByAnyReference(token);
+  const order = await getInternalOrderByPublicToken(token);
 
   if (!order) {
     return (

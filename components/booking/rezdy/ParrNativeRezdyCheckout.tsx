@@ -445,8 +445,11 @@ export function ParrNativeRezdyCheckout({
       idempotencyKeyRef.current = createClientIdempotencyKey();
 
       try {
+        const host = typeof window !== "undefined" ? window.location.hostname : "";
+        const isPreviewHost =
+          host.includes("vercel.app") || host === "localhost" || host === "127.0.0.1";
         const qaSoldOut =
-          typeof window !== "undefined"
+          isPreviewHost && typeof window !== "undefined"
             ? new URLSearchParams(window.location.search).get("qa_sold_out")
             : null;
 

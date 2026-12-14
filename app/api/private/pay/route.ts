@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { SquareError } from "square";
 import { buildSquarePaymentIdempotencyKey } from "@/lib/blobVault";
+import { timingSafeSecretEqual } from "@/lib/internalApiAuth";
 import { getInternalOrderById, updateInternalOrderPaymentById } from "@/lib/orders";
 import { getPrivateRidePricingForDate } from "@/lib/pricing";
 import { PRIVATE_RIDE_OPTIONS } from "@/lib/rideCatalog";
@@ -15,7 +16,6 @@ type Body = {
   sourceId?: string;
   dccHandoffId?: string;
   bookingToken?: string;
-  totalDue?: number;
   paymentOption?: string;
 };
 
@@ -50,12 +50,12 @@ function optionPrice(option: (typeof PRIVATE_RIDE_OPTIONS)[number]) {
   return positiveMoney(option.priceLabel.replace(/[^0-9.]/g, ""));
 }
 
-function resolvePrivateOrderTotalDue(order: Awaited<ReturnType<typeof getInternalOrderById>>, bodyTotal: number | null) {
-  if (bodyTotal) return bodyTotal;
+function resolvePrivateOrderTotalDue(order: Awaited<ReturnType<typeof getInternalOrderById>>) {
+  if (!order) return null;
 
-  const payment = readRecord(order?.payment);
-  const booking = readRecord(order?.booking);
-  const payload = readRecord(order?.rezdyBookingPayload);
+  const payment = readRecord(order.payment);
+  const booking = readRecord(order.booking);
+  const payload = readRecord(order.rezdyBookingPayload);
 
   const storedTotal =
     positiveMoney(payment?.totalDue) ||
@@ -175,19 +175,28 @@ export async function POST(request: Request) {
   }
 
   const internalOrderId = requiredString(body.internalOrderId);
-  const squareOrderId = requiredString(body.squareOrderId);
+  const clientSquareOrderId = requiredString(body.squareOrderId);
   const sourceId = requiredString(body.sourceId);
   const bookingTokenFromBody = requiredString(body.bookingToken);
-  const totalDueFromBody = typeof body.totalDue === "number" && Number.isFinite(body.totalDue) && body.totalDue > 0
-    ? body.totalDue
-    : null;
 
   if (!internalOrderId || !sourceId) {
     return NextResponse.json({ error: "Missing payment details" }, { status: 400 });
   }
 
   const order = await getInternalOrderWithRetry(internalOrderId);
-  const bookingToken = (typeof order?.bookingToken === "string" ? order.bookingToken.trim() : "") || bookingTokenFromBody;
+  if (!order) {
+    return NextResponse.json({ error: "Order not found" }, { status: 404 });
+  }
+
+  const storedBookingToken = typeof order.bookingToken === "string" ? order.bookingToken.trim() : "";
+  if (
+    storedBookingToken &&
+    (!bookingTokenFromBody || !timingSafeSecretEqual(bookingTokenFromBody, storedBookingToken))
+  ) {
+    return NextResponse.json({ error: "Invalid booking authorization" }, { status: 403 });
+  }
+
+  const bookingToken = storedBookingToken || bookingTokenFromBody;
   const successUrl = `${siteOrigin()}/booking/${encodeURIComponent(bookingToken || internalOrderId)}`;
 
   const existingPaymentStatus = typeof order?.payment?.status === "string"
@@ -215,13 +224,16 @@ export async function POST(request: Request) {
     });
   }
 
-  const resolvedSquareOrderId =
-    squareOrderId ||
-    (typeof order?.payment?.squareOrderId === "string" ? order.payment.squareOrderId.trim() : "") ||
-    (typeof order?.booking?.squareOrderId === "string" ? order.booking.squareOrderId.trim() : "");
+  const storedSquareOrderId =
+    (typeof order.payment?.squareOrderId === "string" ? order.payment.squareOrderId.trim() : "") ||
+    (typeof order.booking?.squareOrderId === "string" ? order.booking.squareOrderId.trim() : "");
+  if (storedSquareOrderId && clientSquareOrderId && clientSquareOrderId !== storedSquareOrderId) {
+    return NextResponse.json({ error: "Order reference mismatch" }, { status: 400 });
+  }
+  const resolvedSquareOrderId = storedSquareOrderId || clientSquareOrderId;
   const totalDue =
-    resolvePrivateOrderTotalDue(order, totalDueFromBody) ||
-    (resolvedSquareOrderId ? await getSquareOrderTotalDue(resolvedSquareOrderId).catch(() => null) : null);
+    resolvePrivateOrderTotalDue(order) ||
+    (storedSquareOrderId ? await getSquareOrderTotalDue(storedSquareOrderId).catch(() => null) : null);
   const dccHandoffId = requiredString(body.dccHandoffId)
     || (typeof order?.payment?.dccHandoffId === "string" ? order.payment.dccHandoffId.trim() : "");
 

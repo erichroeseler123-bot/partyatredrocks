@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import {
   appendInternalOrderEvent,
-  getInternalOrderByAnyReference,
+  getInternalOrderByPublicToken,
 } from "@/lib/orders";
 
 export const runtime = "nodejs";
@@ -30,7 +30,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid telemetry event" }, { status: 400 });
   }
 
-  const order = await getInternalOrderByAnyReference(token);
+  const order = await getInternalOrderByPublicToken(token);
   if (!order) {
     return NextResponse.json({ error: "Order not found" }, { status: 404 });
   }

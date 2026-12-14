@@ -65,10 +65,13 @@ export async function POST(request: Request) {
   const bookingToken =
     (typeof order.bookingToken === "string" ? order.bookingToken.trim() : "") ||
     requiredString(body.bookingToken);
-  const resolvedSquareOrderId =
-    squareOrderId ||
+  const storedSquareOrderId =
     (typeof order.payment?.squareOrderId === "string" ? order.payment.squareOrderId.trim() : "") ||
     (hold?.squareOrderId ?? "");
+  if (storedSquareOrderId && squareOrderId && squareOrderId !== storedSquareOrderId) {
+    return NextResponse.json({ error: "Order reference mismatch" }, { status: 400 });
+  }
+  const resolvedSquareOrderId = storedSquareOrderId || squareOrderId;
   const existingPaymentStatus = typeof order.payment?.status === "string"
     ? order.payment.status.trim().toLowerCase()
     : "";

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import {
   appendInternalOrderEvent,
-  getInternalOrderByAnyReference,
+  getInternalOrderByPublicToken,
   updateInternalOrderOps,
 } from "@/lib/orders";
 
@@ -81,7 +81,7 @@ async function handleSaveBookingNotes(
     );
   }
 
-  const order = await getInternalOrderByAnyReference(cleanToken);
+  const order = await getInternalOrderByPublicToken(cleanToken);
   if (!order) {
     return NextResponse.json(
       { ok: false, error: "Booking not found" },
