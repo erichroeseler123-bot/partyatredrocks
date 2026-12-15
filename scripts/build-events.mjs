@@ -10,6 +10,80 @@ const ARTISTS_DIR = path.join(ROOT, "data", "snapshots", "artists");
 const SEARCH_DIR = path.join(ROOT, "data", "snapshots", "search");
 const ASSETS_DIR = path.join(ROOT, "data", "snapshots", "assets");
 const PUBLIC_DIR = path.join(ROOT, "public");
+const DCC_EVENT_SNAPSHOT_FILE = path.join(EVENTS_DIR, "dcc-master-event-schedule.snapshot.json");
+const DCC_CONTRACT = "dcc.master-event-schedule-snapshot.v1";
+
+async function loadValidatedDccRedRocksSnapshotForBuild() {
+  const mode = (process.env.PARR_DCC_MASTER_EVENT_SCHEDULE_MODE || "").trim().toLowerCase();
+  if (mode === "disabled" || mode === "off" || mode === "false" || mode === "local_fallback") {
+    return { snapshot: null, fallbackReason: "disabled_by_env_kill_switch" };
+  }
+  try {
+    const raw = await fs.readFile(DCC_EVENT_SNAPSHOT_FILE, "utf8");
+    const parsed = JSON.parse(raw);
+    const snap = parsed?.snapshot ?? parsed;
+    if (
+      !snap ||
+      snap.contractVersion !== DCC_CONTRACT ||
+      snap.owner !== "dcc" ||
+      snap.storageMode !== "neon_postgres" ||
+      snap.freshness?.isAuthoritativeLiveStore !== true ||
+      snap.freshness?.freshnessState === "stale" ||
+      snap.freshness?.freshnessState === "offline_seed" ||
+      !Array.isArray(snap.events) ||
+      Number(snap.counts?.events ?? -1) !== snap.events.length ||
+      Number(snap.counts?.scheduled ?? 0) + Number(snap.counts?.rescheduled ?? 0) < 50
+    ) {
+      return { snapshot: null, fallbackReason: "dcc_snapshot_failed_acceptance_guards" };
+    }
+    return { snapshot: snap, fallbackReason: null };
+  } catch {
+    return { snapshot: null, fallbackReason: "dcc_snapshot_absent" };
+  }
+}
+
+function mapDccRedRocksRowsForYear(dccSnapshot, targetYear) {
+  const yearPrefix = `${targetYear}-`;
+  return dccSnapshot.events
+    .filter((ev) => ev?.venueSlug === "red-rocks-amphitheatre" && String(ev.currentDateKey || "").startsWith(yearPrefix))
+    .map((ev) => {
+      const axsRef = Array.isArray(ev.externalProviderRefs)
+        ? ev.externalProviderRefs.find((r) => r.provider === "axs")
+        : null;
+      const expectedLegacyId = eventId("redrocks", ev.currentDateKey, ev.title);
+      const legacyId =
+        (Array.isArray(ev.compatibilityAliases) && ev.compatibilityAliases.find((a) => a === expectedLegacyId)) ||
+        (Array.isArray(ev.compatibilityAliases) && ev.compatibilityAliases.find((a) => a.startsWith(`rr-${ev.currentDateKey}-`))) ||
+        expectedLegacyId;
+      const artistNames = parseArtists(ev.title, ev.supportRaw || (Array.isArray(ev.supportActs) ? ev.supportActs.join(", ") : ""));
+      const headliner = artistNames[0] || ev.title;
+      const startAt = ev.startLocal || `${ev.currentDateKey}T19:00:00`;
+      const verifiedAt = ev.latestVerifiedAt ? String(ev.latestVerifiedAt).slice(0, 10) : null;
+      return {
+        id: legacyId,
+        dccEventId: ev.eventId,
+        source: "dcc_master_schedule",
+        sourceId: axsRef?.providerRecordId || null,
+        name: ev.title,
+        startAt,
+        startLocal: startAt,
+        venueId: "red-rocks-amphitheatre",
+        headliners: [artistId(headliner)],
+        artists: artistNames.map(artistId),
+        artistNames,
+        image: null,
+        ticketUrl: ev.primaryTicketUrl || ev.primarySourceUrl || null,
+        ...(ev.primarySourceUrl ? { sourceUrl: ev.primarySourceUrl } : {}),
+        ...(verifiedAt ? { verifiedAt } : {}),
+        dateKey: ev.currentDateKey,
+        originalDateKey: ev.originalDateKey || ev.currentDateKey,
+        lifecycleStatus: ev.lifecycleStatus || "scheduled",
+        scheduleSource: "dcc_master_event_schedule",
+        slug: legacyId.startsWith("rr-") ? legacyId.slice(3) : slugify(`${ev.currentDateKey}-${ev.title}`),
+      };
+    })
+    .sort((a, b) => String(a.startAt).localeCompare(String(b.startAt)));
+}
 
 const explicitYearArg = process.argv[2] ? Number(process.argv[2]) : null;
 
@@ -462,11 +536,28 @@ async function discoverLedgerYears() {
   return Array.from(years).sort((a, b) => a - b);
 }
 
-async function buildYear(targetYear, generatedAt) {
+async function buildYear(targetYear, generatedAt, dccState) {
   const ledgers = await loadVenueLedgers(targetYear);
   const eventsByVenueKey = {};
   for (const ledger of ledgers) {
-    eventsByVenueKey[ledger.venueKey] = buildEvents(ledger.venueKey, ledger.venueId, ledger.shows, targetYear);
+    if (ledger.venueKey === "redrocks" && dccState?.snapshot) {
+      const dccRows = mapDccRedRocksRowsForYear(dccState.snapshot, targetYear);
+      if (dccRows.length > 0) {
+        eventsByVenueKey[ledger.venueKey] = dccRows;
+        console.log(
+          `[build-events] redrocks ${targetYear}: using authoritative DCC Master Event Schedule (${dccState.snapshot.snapshotId}, ${dccRows.length} events).`,
+        );
+        continue;
+      }
+    }
+    if (ledger.venueKey === "redrocks") {
+      console.log(
+        `[build-events] redrocks ${targetYear}: using preserved local fallback ledger data/shows/redrocks/${targetYear}.json (${dccState?.fallbackReason || "fallback"}).`,
+      );
+    }
+    eventsByVenueKey[ledger.venueKey] = buildEvents(ledger.venueKey, ledger.venueId, ledger.shows, targetYear).map(
+      (ev) => ({ ...ev, scheduleSource: "local_fallback_ledger" }),
+    );
   }
 
   const allEvents = Object.values(eventsByVenueKey)
@@ -485,9 +576,10 @@ async function main() {
   const targetYears = explicitYearArg ? [explicitYearArg] : await discoverLedgerYears();
   const generatedAt = new Date().toISOString();
   await ensureDirs();
+  const dccState = await loadValidatedDccRedRocksSnapshotForBuild();
 
   for (const targetYear of targetYears) {
-    await buildYear(targetYear, generatedAt);
+    await buildYear(targetYear, generatedAt, dccState);
   }
 }
 

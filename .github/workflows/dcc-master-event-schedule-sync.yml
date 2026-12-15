@@ -1,0 +1,93 @@
+name: Daily DCC Master Event Schedule Sync
+
+on:
+  schedule:
+    # Daily at 09:15 UTC (after DCC's 08:00 UTC EarthOS reference-maintenance pass)
+    - cron: '15 9 * * *'
+  workflow_dispatch:
+    inputs:
+      allow_partial:
+        description: 'Allow syncing when DCC schedule intentionally diverges from static fallback (e.g., confirmed removal)'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: parr-dcc-master-event-schedule-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-dcc-master-event-schedule:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync DCC master event schedule snapshot (Red Rocks)
+        env:
+          DCC_API_BASE_URL: ${{ vars.DCC_API_BASE_URL || 'https://destinationcommandcenter.com' }}
+          ALLOW_PARTIAL: ${{ inputs.allow_partial }}
+        run: |
+          if [ "$ALLOW_PARTIAL" = "true" ]; then
+            npm run sync:dcc-master-event-schedule -- --allow-partial
+          else
+            npm run sync:dcc-master-event-schedule
+          fi
+          npm run check:dcc-master-event-schedule
+
+      - name: Check if DCC master event schedule snapshot changed
+        id: diff_check
+        run: |
+          if git diff --quiet data/snapshots/events/dcc-master-event-schedule.snapshot.json; then
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Rebuild event bundles and verify typecheck + tests
+        if: steps.diff_check.outputs.has_changes == 'true'
+        run: |
+          npm run build-events
+          npm run build-quick-red-rocks-events
+          npm run typecheck
+          npm test
+
+      - name: Open or update Draft PR with synced DCC master event schedule snapshot
+        if: steps.diff_check.outputs.has_changes == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BRANCH="chore/auto-dcc-master-event-schedule-sync"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin "$BRANCH" || true
+          git checkout -B "$BRANCH"
+          git add data/snapshots/events/dcc-master-event-schedule.snapshot.json data/snapshots/events/redrocks-2027.json data/red-rocks-events.ts
+          git commit -m "chore(events): sync authoritative DCC master event schedule snapshot (Red Rocks)"
+          git push --force origin "$BRANCH"
+
+          EXISTING_PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -z "$EXISTING_PR" ]; then
+            gh pr create \
+              --draft \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore(events): sync DCC master event schedule snapshot (Red Rocks)" \
+              --body "Automated read-only sync of Party at Red Rocks' local DCC Master Event Schedule cache (\`data/snapshots/events/dcc-master-event-schedule.snapshot.json\`) from DCC's authoritative \`/api/v1/events/master-schedule/snapshot?venue=red-rocks-amphitheatre\` endpoint. Preserved local fallback ledgers (\`data/shows/redrocks/*.json\`) remain untouched."
+          else
+            gh pr edit "$EXISTING_PR" --body "Automated read-only sync of Party at Red Rocks' local DCC Master Event Schedule cache updated on $(date -u +%Y-%m-%d)."
+          fi
