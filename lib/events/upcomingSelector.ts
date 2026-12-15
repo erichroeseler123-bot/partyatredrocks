@@ -82,6 +82,7 @@ export function selectUpcomingEvents(
 
   const filtered = dedupeAndSortEvents(events).filter((event) => {
     if (event.dateKey < fromDateKey) return false;
+    if (event.lifecycleStatus === "cancelled") return false;
     if (venueId && event.venueId !== venueId) return false;
     return true;
   });

@@ -2,6 +2,11 @@ import "server-only";
 
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import {
+  getRedRocksDccMasterScheduleEventsForYear,
+  getRedRocksScheduleSourceStatus,
+  type RedRocksScheduleSourceStatus,
+} from "@/lib/events/dccMasterEventScheduleCache";
 import type { ArtistsSnapshot, EventsSnapshot, NormalizedArtist, NormalizedEvent } from "@/lib/events/schema";
 import {
   dedupeAndSortEvents,
@@ -15,7 +20,13 @@ import {
   type VenueLedgerKey,
 } from "@/lib/venues/ledgerRegistry";
 
-export { getDenverDateKey, resolveUpcomingYears, selectUpcomingEvents };
+export {
+  getDenverDateKey,
+  getRedRocksScheduleSourceStatus,
+  resolveUpcomingYears,
+  selectUpcomingEvents,
+  type RedRocksScheduleSourceStatus,
+};
 
 const EVENTS_DIR = path.join(process.cwd(), "data", "snapshots", "events");
 const ARTISTS_DIR = path.join(process.cwd(), "data", "snapshots", "artists");
@@ -164,16 +175,53 @@ function buildArtistsFromEvents(events: NormalizedEvent[]): NormalizedArtist[] {
   return Array.from(byId.values()).sort((a, b) => a.name.localeCompare(b.name));
 }
 
-async function readEvents(scope: string, year: number): Promise<NormalizedEvent[] | null> {
+async function readLocalEventsFallback(scope: string, year: number): Promise<NormalizedEvent[] | null> {
   try {
     const raw = await readFile(path.join(EVENTS_DIR, `${scope}-${year}.json`), "utf8");
     const parsed = JSON.parse(raw) as EventsSnapshot | NormalizedEvent[];
-    if (Array.isArray(parsed)) return parsed;
-    if (Array.isArray(parsed.events)) return parsed.events;
+    const rows = Array.isArray(parsed)
+      ? parsed
+      : Array.isArray(parsed.events)
+        ? parsed.events
+        : null;
+    if (rows) {
+      return rows.map((ev) => ({
+        ...ev,
+        scheduleSource: ev.scheduleSource ?? "local_fallback_ledger",
+      }));
+    }
   } catch {
     // Fall back to git-tracked data/shows/<venue>/<year>.json if snapshot file is absent.
   }
-  return readLedgerFallbackEvents(scope, year);
+  const ledgerRows = await readLedgerFallbackEvents(scope, year);
+  return ledgerRows
+    ? ledgerRows.map((ev) => ({
+        ...ev,
+        scheduleSource: "local_fallback_ledger",
+      }))
+    : null;
+}
+
+async function readEvents(scope: string, year: number): Promise<NormalizedEvent[] | null> {
+  // Authoritative DCC Master Event Schedule for Red Rocks (with automatic fail-closed fallback to local ledgers)
+  if (scope === "redrocks") {
+    const dccEvents = getRedRocksDccMasterScheduleEventsForYear(year);
+    if (dccEvents !== null) return dccEvents;
+  }
+
+  const localEvents = await readLocalEventsFallback(scope, year);
+
+  if (scope === "all") {
+    const dccRedRocks = getRedRocksDccMasterScheduleEventsForYear(year);
+    if (dccRedRocks !== null) {
+      const nonRedRocks = (localEvents ?? []).filter(
+        (ev) => ev.venueId !== "red-rocks-amphitheatre",
+      );
+      return dedupeAndSortEvents([...dccRedRocks, ...nonRedRocks]);
+    }
+  }
+
+  return localEvents;
 }
 
 async function readArtists(scope: string, year: number): Promise<NormalizedArtist[] | null> {

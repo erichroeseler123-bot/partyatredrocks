@@ -1,7 +1,16 @@
-export type EventSource = "snapshot" | "seatgeek" | "ticketmaster";
+export type EventSource = "snapshot" | "seatgeek" | "ticketmaster" | "dcc_master_schedule";
+
+export type EventLifecycleStatus =
+  | "scheduled"
+  | "postponed"
+  | "rescheduled"
+  | "cancelled"
+  | "completed"
+  | "past_unverified";
 
 export type NormalizedEvent = {
   id: string;
+  dccEventId?: string | null;
   source: EventSource;
   sourceId: string | null;
   name: string;
@@ -16,6 +25,9 @@ export type NormalizedEvent = {
   sourceUrl?: string | null;
   verifiedAt?: string | null;
   dateKey: string;
+  originalDateKey?: string | null;
+  lifecycleStatus?: EventLifecycleStatus | null;
+  scheduleSource?: "dcc_master_event_schedule" | "local_fallback_ledger";
   slug: string;
 };
 

@@ -36,6 +36,7 @@ data/snapshots/*
 !data/snapshots/events/
 data/snapshots/events/*
 !data/snapshots/events/redrocks-2027.json
+!data/snapshots/events/dcc-master-event-schedule.snapshot.json
 data/media/
 data/media-index.json
 *.sqlite-shm
