@@ -21,6 +21,7 @@ import {
   type CanonicalRedRocksBookingShow,
 } from "@/lib/shows/redRocksBookingCatalog";
 import { RezdyBookingEmbed } from "./RezdyBookingEmbed";
+import { RedRocksCalendarPicker } from "@/components/booking/RedRocksCalendarPicker";
 
 type VehicleSlug = "suv" | "van";
 
@@ -970,17 +971,26 @@ export function ParrNativeRezdyCheckout({
 
           {/* Date input + Artist Search inputs */}
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <label className="block text-xs font-bold uppercase tracking-wider text-white/80">
-              Concert / Service Date
-              <input
-                type="date"
-                required
-                min={effectiveTodayKey}
-                value={selectedDate}
-                onChange={(ev) => handleDateInputChange(ev.target.value)}
-                className="mt-2 w-full rounded-xl border border-white/18 bg-black/45 px-3.5 py-2.5 text-sm font-medium text-white"
-              />
-            </label>
+            <div>
+              <span className="block text-xs font-bold uppercase tracking-wider text-white/80">
+                Concert / Service Date
+              </span>
+              <div className="mt-2">
+                <RedRocksCalendarPicker
+                  testId="checkout-date-input"
+                  value={selectedDate}
+                  catalog={catalog}
+                  todayDateKey={effectiveTodayKey}
+                  allowPastDates={false}
+                  placeholder="Select concert date…"
+                  onOpenChange={(open) => {
+                    if (open) setSearchOpen(false);
+                  }}
+                  onChange={handleDateInputChange}
+                  onSelectShow={handleSelectShow}
+                />
+              </div>
+            </div>
 
             {catalog.length > 0 ? (
               <div className="relative">

@@ -9,6 +9,14 @@ import {
   resolveRedRocksDateSelection,
   searchRedRocksShows,
 } from "../lib/shows/redRocksBookingCatalog";
+import {
+  buildCalendarMonthGrid,
+  buildUpcomingSeasonMonths,
+  formatCalendarMonthHeading,
+  groupShowsByDateKey,
+  resolveInitialCalendarMonth,
+  shiftCalendarMonth,
+} from "../lib/shows/calendarGrid";
 import { GET as getSitemapXml } from "../app/sitemap.xml/route";
 
 const TODAY = "2026-11-18";
@@ -145,4 +153,63 @@ test("6. Unified concert-aware checkout & schedule organism links share canonica
   const monthSrc = fs.readFileSync(path.join(process.cwd(), "app/month/red-rocks/page.tsx"), "utf8");
   assert.doesNotMatch(monthSrc, /getEventsCatalog\(2026/);
   assert.doesNotMatch(monthSrc, /href="\/find"/);
+});
+
+test("7. Custom Red Rocks calendar grid jumps straight to 2027 concert season with exact show counts and zero raw date inputs on primary booking selectors", () => {
+  const catalog = buildCanonicalRedRocksBookingCatalog("2026-12-14");
+
+  // With no selected date in Dec 2026, initial month jumps straight to March 2027 (next upcoming show)
+  const initialMonth = resolveInitialCalendarMonth("", catalog, "2026-12-14");
+  assert.deepEqual(initialMonth, { year: 2027, month: 3 });
+  assert.equal(formatCalendarMonthHeading(initialMonth.year, initialMonth.month), "March 2027");
+
+  // With a selected date, opens directly to that selected date's month
+  assert.deepEqual(resolveInitialCalendarMonth("2027-07-04", catalog, "2026-12-14"), {
+    year: 2027,
+    month: 7,
+  });
+
+  // Month shift wraps cleanly across year boundaries
+  assert.deepEqual(shiftCalendarMonth(2027, 1, -1), { year: 2026, month: 12 });
+  assert.deepEqual(shiftCalendarMonth(2027, 12, 1), { year: 2028, month: 1 });
+
+  // March 2027 grid starts on Monday (index 1) and has 31 days in a 7-column padded grid
+  const marchGrid = buildCalendarMonthGrid(2027, 3);
+  assert.equal(marchGrid.length % 7, 0);
+  assert.equal(marchGrid[0], null);
+  assert.equal(marchGrid[1]?.dateKey, "2027-03-01");
+  assert.equal(marchGrid[1]?.weekday, 1);
+  const nonNullDays = marchGrid.filter(Boolean);
+  assert.equal(nonNullDays.length, 31);
+  assert.equal(nonNullDays[nonNullDays.length - 1]?.dateKey, "2027-03-31");
+
+  // Upcoming 2027 season months summarize all 75 verified 2027 concerts (Mar-Oct)
+  const seasonMonths = buildUpcomingSeasonMonths(catalog, "2026-12-14");
+  assert.ok(seasonMonths.length >= 8, `Expected 8 season months (Mar-Oct 2027), got ${seasonMonths.length}`);
+  assert.equal(seasonMonths[0].monthKey, "2027-03");
+  const totalUpcomingShows = seasonMonths.reduce((sum, m) => sum + m.count, 0);
+  assert.equal(totalUpcomingShows, 75);
+
+  // Grouping supports multiple shows on the same date cleanly
+  const multiCatalog = buildCanonicalRedRocksBookingCatalog(
+    "2026-12-14",
+    buildPreviewQaMultiDateFixture("2026-12-14")
+  );
+  const grouped = groupShowsByDateKey(multiCatalog);
+  assert.equal(grouped.get("2027-03-27")?.length, 2);
+
+  // Primary selector and checkout now use RedRocksCalendarPicker instead of raw <input type="date">
+  const selectorSrc = fs.readFileSync(
+    path.join(process.cwd(), "components/booking/ParrShowBookingSelector.tsx"),
+    "utf8"
+  );
+  assert.match(selectorSrc, /RedRocksCalendarPicker/);
+  assert.doesNotMatch(selectorSrc, /type="date"/);
+
+  const checkoutSrc = fs.readFileSync(
+    path.join(process.cwd(), "components/booking/rezdy/ParrNativeRezdyCheckout.tsx"),
+    "utf8"
+  );
+  assert.match(checkoutSrc, /RedRocksCalendarPicker/);
+  assert.doesNotMatch(checkoutSrc, /type="date"/);
 });

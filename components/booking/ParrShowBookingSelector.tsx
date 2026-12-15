@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { ArrowRight, Calendar, CheckCircle2, History, Search, X } from "lucide-react";
+import { RedRocksCalendarPicker } from "@/components/booking/RedRocksCalendarPicker";
 import {
   buildPreviewQaMultiDateFixture,
   formatFullShowDate,
@@ -123,6 +124,7 @@ export function ParrShowBookingSelector({
   );
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false);
+  const [calendarCloseSignal, setCalendarCloseSignal] = useState<number>(0);
   const [activeIndex, setActiveIndex] = useState<number>(-1);
   const [selectedShow, setSelectedShow] = useState<CanonicalRedRocksBookingShow | null>(initialResolvedShow);
   const [dateResolution, setDateResolution] = useState<DateResolutionResult>(initialResolution);
@@ -386,13 +388,20 @@ export function ParrShowBookingSelector({
                 <Calendar className="h-3.5 w-3.5 shrink-0 text-[#ffb07c]" />
                 <span>What date is your show?</span>
               </label>
-              <input
+              <RedRocksCalendarPicker
                 id={dateInputId}
-                data-testid="show-date-input"
-                type="date"
+                testId="show-date-input"
                 value={dateValue}
-                onChange={(e) => handleDateChange(e.target.value)}
-                className="min-h-11 w-full min-w-0 rounded-xl border border-white/20 bg-[#0f172a] px-3.5 py-2.5 text-base font-medium text-white focus:border-[#ffb07c] focus:outline-none sm:text-sm"
+                catalog={effectiveCatalog}
+                todayDateKey={todayDateKey}
+                allowPastDates
+                placeholder="Select concert date…"
+                closeSignal={calendarCloseSignal}
+                onOpenChange={(open) => {
+                  if (open) setIsSearchOpen(false);
+                }}
+                onChange={handleDateChange}
+                onSelectShow={(show) => selectCanonicalShow(show, "date")}
               />
             </div>
 
@@ -435,6 +444,7 @@ export function ParrShowBookingSelector({
                   placeholder="e.g. Porter Robinson, Queens of the Stone Age, Sublime…"
                   value={searchQuery}
                   onFocus={() => {
+                    setCalendarCloseSignal((n) => n + 1);
                     if (searchQuery.trim().length >= 1) setIsSearchOpen(true);
                   }}
                   onChange={(e) => handleSearchChange(e.target.value)}

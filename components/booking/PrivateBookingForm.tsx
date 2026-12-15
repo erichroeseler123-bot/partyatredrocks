@@ -309,8 +309,15 @@ export function PrivateBookingForm({
             <input
               type="date"
               value={date}
+              onClick={(event) => {
+                try {
+                  (event.currentTarget as HTMLInputElement & { showPicker?: () => void }).showPicker?.();
+                } catch {
+                  // Ignore browsers that restrict programmatic showPicker
+                }
+              }}
               onChange={(event) => setDate(event.target.value)}
-              className="w-full rounded-[20px] border border-white/12 bg-[#0d1629] px-4 py-3 text-white outline-none transition focus:border-[#ffb07c]"
+              className="w-full cursor-pointer rounded-[20px] border border-white/12 bg-[#0d1629] px-4 py-3 text-white outline-none transition [color-scheme:dark] focus:border-[#ffb07c]"
             />
           </label>
           <label className="space-y-2 text-sm text-white/74">
